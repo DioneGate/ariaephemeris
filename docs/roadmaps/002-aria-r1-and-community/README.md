@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Product owner | Marek |
-| Last reviewed | 2026-11-28 |
+| Last reviewed | 2026-11-30 |
 | Baseline | `main` at [`0cbb394`](https://github.com/DioneGate/ariaephemeris/commit/0cbb394) (24 November 2026), package 0.1.0 |
 | Progress and evidence | [progress.md](progress.md) |
 | Implementation prompts (stories) | [Prompt register](prompts/README.md) |
@@ -103,7 +103,7 @@ Galaxy chart objects, Equal, Whole Sign and Placidus houses, the tropical zodiac
 private calculation service, and the application adapter and cutover.
 
 **Explicitly out of R1.0** (shown as *unavailable / coming soon*, never approximated):
-Chiron and the other minor bodies, sidereal/Lahiri, the eclipse marker, dates
+minor bodies other than Chiron (Chiron depends on E01), sidereal/Lahiri, the eclipse marker, dates
 before 1900, houses other than Equal/Whole Sign/Placidus, and browser/native runtimes.
 
 **Preserve:** the Python 3.12+ / NumPy / PyERFA / jplephem reference engine,
@@ -127,6 +127,7 @@ planning only. They are not commitments or measured velocity.
 | --- | --- | --- | --- | --- | --- |
 | RM-002-P1 | **Sprint 0 — decisions and green baseline** | — | S | Planned | Public decision log; reproducible CI qualification |
 | RM-002-P2 | **Chart points**: nodes, Lilith, angles with rates, Vertex, Fortune, sect | P1 | M | Planned | Reference-tested "how to add a point" pattern |
+| RM-002-P2b | **Chiron**: a type-21 SPK reader, pinned Horizons data, qualification | P1 (can run alongside P2) | S–M | Planned | The pattern for every future asteroid and centaur |
 | RM-002-P3 | **Placidus** and a house-system contract | P1 | S | Planned | Pluggable house-system interface for contributors |
 | RM-002-P4 | **Everyday time for real users**: pre-1972 births, future dates, data updates | P1 | M | Planned | Documented time policy and data-update runbook |
 | RM-002-P5 | **Batch performance**: a profiling spike, then optimisation | P1 (can run alongside P2–P4) | M | Planned | Public, reproducible benchmark |
@@ -137,7 +138,7 @@ planning only. They are not commitments or measured velocity.
 | RM-002-P10 | **Community readiness**: governance, contributor experience, CI for forks | Can start after P1; must finish after P9 | M | Planned | — (this *is* the dividend) |
 | RM-002-P11 | **Community 1.0 public release**: PyPI, public repo, announcement | P9, P10 | S | Planned | — |
 
-Order of work: P1 → (P2 ∥ P3 ∥ P4 ∥ P5) → P6 → P7 → P8 → P9 → P11. P10 tasks can be
+Order of work: P1 → (P2 ∥ P2b ∥ P3 ∥ P4 ∥ P5) → P6 → P7 → P8 → P9 → P11. P10 tasks can be
 pulled into any sprint with spare capacity. The critical path is
 **P1 → P2 → P6 → P7 → P8 → P9**.
 
@@ -194,6 +195,43 @@ Acceptance:
 - [ ] Unknown or approximate birth time returns no angle-dependent points (Vertex, Fortune,
       angles). This preserves the RM-001/011 behaviour.
 
+## RM-002-P2b — Chiron (included if E01 confirms it)
+
+**Goal:** Chiron (2060) is a first-class, qualified R1.0 body. It also establishes the
+reusable pattern for every later asteroid or centaur.
+
+Verified constraints (2026-11-30): the pinned `jplephem==2.24` evaluates only SPK types 2 and 3.
+JPL Horizons small-body SPK files use **type 21** (extended modified difference arrays).
+Chiron's orbit is well determined for 1900–2100. Over longer spans its close planetary
+encounters limit the reliable range, which matters for E17 research mode.
+
+Stories:
+
+1. **Type-21 evaluator.** An Aria-owned reader written from NAIF's published SPK type-21
+   specification, vectorised for batches, with segment selection and coverage errors.
+   CSPICE (`spiceypy`, development-only) is the independent evaluator oracle.
+2. **Pinned data.** Request a Chiron SPK from the Horizons API covering at least 1900–2100,
+   with centre and frame stated explicitly. Record the orbit solution ID, request parameters,
+   byte size and SHA-256. Horizons regenerates files when the orbit solution changes, so
+   **archive the exact file** as a release asset or data-repository artefact, and make
+   `install-data` download that archived copy with checksum verification. Never commit it to
+   source. Record JPL provenance in the notices.
+3. **Engine integration.** Add a body-registry entry (`chiron`, NAIF ID 20002060), composed on
+   the DE442s base through the existing multi-kernel route used by the centres profile.
+   Apparent and geometric pipelines, signed rates and event searches work unchanged.
+   Outside the file's coverage, return an explicit `unavailable`.
+4. **Qualification.** Raw-state agreement against CSPICE on the same file; apparent
+   tropical longitude, latitude and rate against independent JPL Horizons observer tables
+   at matched conventions (pilot-grade sample now, release-grade in P9). Disclose that the
+   small-body integration and DE442s are separate JPL solutions.
+
+Acceptance:
+
+- [ ] The type-21 reader matches CSPICE within the raw-state gate (E12) across segment boundaries.
+- [ ] Chiron apparent positions and rates match Horizons within the E12 gates for 1900–2100.
+- [ ] Missing or mismatched data, or dates outside coverage, fail explicitly.
+- [ ] Adding a second small body needs only a manifest entry and its qualification, with no engine change.
+
 ## RM-002-P3 — Placidus and the house-system contract
 
 **Goal:** Placidus is available, with explicit behaviour where it is undefined. Adding a further
@@ -220,9 +258,9 @@ without specialist input. Every assumption stays visible in the result.
   versioned historical civil-to-UT1 approximation, with a quality label, instead of rejecting
   the date. Many Aria Galaxy users were born before 1972.
 - **Future dates and the clock:** the bundled leap table expires on **28 June 2027**, after which
-  strict UTC fails. Define the R1.0 policy for transits, the clock and future charts beyond the
-  leap-table and EOP prediction windows (decision E09). Possible approaches are a labelled
-  non-strict model, or a scheduled data refresh with expiry alarms.
+  strict UTC fails. Implement the E09 tiered policy (`best-available-v1`: observed → predicted →
+  modelled, labelled per result). Planet positions stay exact in TT; only angles and houses
+  depend on the UT1 tier.
 - **Data-update runbook:** how leap seconds, tzdata and EOP snapshots are refreshed, reviewed,
   released and rolled back. There are no silent runtime updates.
 
@@ -366,21 +404,20 @@ public JPL sources, and the documented examples run.
 
 | Item | Notes |
 | --- | --- |
-| Chiron (fast-follow candidate, E01) | Needs a JPL small-body SPK, per-body coverage and a qualification gate |
-| Ceres, Pallas, Juno, Vesta, Hygiea, Eris | Same pattern as Chiron, once the pattern exists |
+| Ceres, Pallas, Juno, Vesta, Hygiea, Eris | Same pattern as Chiron (P2b): a pinned Horizons type-21 SPK per body, plus a per-body qualification |
 | Sidereal (Lahiri, then others) | An explicit ayanamsa definition, not a subtracted offset |
 | Research mode, about 1550–2650 | Planets only, JPL DE440/DE442 full, labelled ΔT model, no houses by default (E17) |
 | Historical natal charts before 1900 | Calendars (Julian/Gregorian), local mean time, ΔT uncertainty |
 | Deep cycles (DE441) | Outer-planet cycle research across millennia |
 | Eclipses, returns, rise/set, fixed stars | RM-001-P8 work packages |
-| Physical planet centres as default | Already implemented as an opt-in; data size and qualification decision (E05) |
+| Physical planet centres (`planet-centres-v1`) | Moved here by E05. Already implemented as an opt-in. Needs a data-size reduction (subsetting the satellite SPKs to the supported interval, keeping original coefficients) and release-grade qualification before it becomes a default |
 
 ## Milestones
 
 | Milestone | Meaning | Gate |
 | --- | --- | --- |
 | **M1 — Plan agreed** | Scope and decisions are fixed | P1 accepted |
-| **M2 — Engine feature-complete for R1.0** | All R1.0 calculations exist at pilot grade | P2, P3, P4 Done; P5 spike done |
+| **M2 — Engine feature-complete for R1.0** | All R1.0 calculations exist at pilot grade | P2, P2b (if in scope), P3, P4 Done; P5 spike done |
 | **M3 — R0 internal pilot** | Internal users see Aria charts | P6, P7 Done |
 | **M4 — Aria R1.0** | Production on Aria, SE removed | P8, P9 Done, with deployed evidence |
 | **M5 — Community 1.0** | Public project and package | P10, P11 Done |
@@ -393,16 +430,16 @@ recommended defaults for the shortest path. "Relates to" points to the
 
 | ID | Decision | Suggested resolution | Relates to | Needed by | State |
 | --- | --- | --- | --- | --- | --- |
-| E01 | **R1.0 calculation scope** | Sun–Pluto; mean and true nodes with south nodes; mean Lilith; ASC/MC/DSC/IC with rates; Vertex; Part of Fortune; Equal, Whole Sign and Placidus; tropical only. Minor bodies, sidereal and the eclipse marker are shown as "coming soon". **Chiron** is the first fast-follow, unless P1 usage data shows it is essential for R1.0. | D02, D12 | P1 | Open |
+| E01 | **R1.0 calculation scope** | Sun–Pluto; mean and true nodes with south nodes; mean Lilith; ASC/MC/DSC/IC with rates; Vertex; Part of Fortune; Equal, Whole Sign and Placidus; tropical only. **Include Chiron** via increment P2b (about +1 sprint; see that increment). Other minor bodies, sidereal and the eclipse marker are shown as "coming soon". | D02, D12 | P1 | Open: Chiron inclusion awaiting owner |
 | E02 | **Provider identity and saved charts** | Versioned schemas with `provider: "aria-ephemeris"`, engine version, dataset hash and convention versions. Old `'swiss'` V6 documents keep their inputs, are recalculated on open, and show a one-time notice. Never relabel old results. | D05 | P7 | Open |
-| E03 | **Supported birth dates** | 1900-01-01 to 2100-12-31. Pre-1972 civil time uses the existing versioned historical approximation by default in the app, with a quality label. Earlier dates are rejected with a "coming in research mode" message. | D03, D11 | P4 | Open |
+| E03 | **Supported birth dates** | 1900-01-01 to 2100-12-31. Pre-1972 civil time uses the existing versioned historical approximation by default in the app, with a quality label. Earlier dates are rejected with a "coming in research mode" message. | D03, D11 | P4 | **Resolved 2026-11-30**: owner agreed the suggestion |
 | E04 | **Unknown or approximate birth time** | Planets only (the noon convention is labelled), with RM-001/013 sampled ranges. No houses, angles, Vertex or Fortune. | D04 | P2, P4 | Open |
-| E05 | **Planet target for R1.0: system barycentre or physical centre** | **Revisit D01 for R1.0:** ship the default `reference` (barycentre) profile, with the target disclosed per result. The Sun and Moon are unaffected. The outer-planet difference is about 0.1″ or less (an order-of-magnitude estimate from published satellite masses and orbits, not a qualification result), far below what astrologers read, and it avoids **about 2.18 GB** of satellite kernels in deployment. Keep `planet-centres-v1` opt-in and make it the default later, once its data size is reduced. If D01 is kept, add data subsetting to P6. | D01 | P1 | Open |
+| E05 | **Planet target for R1.0: system barycentre or physical centre** | Ship the default `reference` profile (Mars–Pluto **system barycentres**), with the target ID disclosed in every result. The Sun and Moon are unaffected. The outer-planet difference is about 0.1″ or less (an order-of-magnitude estimate from published satellite masses and orbits, not a qualification result), and this avoids about 2.18 GB of satellite kernels in deployment. | D01 | P1 | **Resolved 2026-11-30**: owner chose barycentres for R1.0. The opt-in `planet-centres-v1` profile stays available and moves to the post-1.0 backlog. This supersedes D01 for the R1.0 scope only |
 | E06 | **Apparent versus geometric defaults** | Preserve today's semantics: charts are apparent; activation/series are geometric ("true positions"). Mappings are explicit per route. | D06 | P7, P8 | Open |
 | E07 | **Point definitions** (nodes, Lilith, Vertex, Fortune) | True node = osculating, from the DE Moon state. Mean node and mean Lilith = cited mean-element polynomials. Fortune = sect-aware by default, with an "always-day" variant matching the current app option. All on the ecliptic and equinox of date, with a definition version in the output. | D02 | P2 | Open |
 | E08 | **Placidus where undefined** | Return `unavailable` with a reason above the polar circles. The app offers the user an explicit choice (for example Whole Sign) that is recorded in the chart. Never substitute a system silently. | D12 | P3 | Open |
-| E09 | **Future dates beyond the leap-table expiry (2027-06-28) and the EOP prediction window** | Transits, clock and future charts use a labelled non-strict time model (no future leap seconds assumed; modelled ΔT) and carry a quality flag. Release a data refresh at least every six months, with an expiry alarm in monitoring. | D03 | P4 | Open |
-| E10 | **Service topology and transport** | A persistent private Python worker behind the existing Express API. A small local HTTP/JSON server (`ariaephemeris serve`) on a private network or Unix socket, one per container, horizontally scaled. No public exposure, no process-per-request. | D08 | P6 | Open |
+| E09 | **Future dates beyond the leap-table expiry (2027-06-28) and the EOP prediction window** | A new explicit, versioned `civil_policy` (working name `best-available-v1`) chooses, per instant, the best available tier and labels it in the result: **observed** (exact table/EOP) → **predicted** (pinned IERS Bulletin A window) → **modelled** (no leap seconds after the last announced one; UT1 from a cited long-term ΔT model, with a growing uncertainty estimate). Planet positions depend on TT, which stays exact unless a leap second is added; only angles and houses depend on the UT1 tier. Operations: refresh leap seconds after each IERS Bulletin C (January/July) and EOP at least monthly, with an expiry alarm 60 days ahead. The existing `strict` mode is unchanged. | D03 | P4 | Open: proposal awaiting owner |
+| E10 | **Service topology and transport** | A persistent private Python worker behind the existing Express API, as a small local HTTP/JSON server (`ariaephemeris serve`) on a private network or Unix socket. It serves **both** interactive requests (chart, clock) and batch/range requests (activation series), using **two lanes**: an interactive lane with strict latency budgets, and a batch lane with chunking, queue limits, cancellation and per-request epoch caps, so that a large series never delays a chart or the clock. Scale with more workers per lane. No public exposure, no process-per-request. | D08 | P6 | **Resolved 2026-11-30**: owner agreed; two-lane design recorded |
 | E11 | **Performance targets** | Warm chart p95 < 250 ms through the service. A 10-body × 10,000-epoch batch < 10 s. The clock holds 1 Hz without overlap at the declared concurrent-user load. Measured on the intended host; the actual app workloads are recorded in P1. | D10 | P5 | Open |
 | E12 | **Acceptance tolerances and evidence tiers** | Adopt the two tiers. Release-grade gates are the RM-001 D07 proposal: raw position 1 m / velocity 1 mm/s, apparent direction 1″, rate 0.0001°/day, angles/cusps 1″, well-conditioned events 10 s, each against an independent reference. The SE shadow-diff is diagnostic, never a gate. | D07 | P1 | Open |
 | E13 | **Rust or native core** | Not for R1.0. Reconsider only if the E11 targets are missed after the P5 Python optimisation. | D09 | P5 | Open |
