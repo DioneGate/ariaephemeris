@@ -58,12 +58,13 @@ RM-002-P1.
 | 2026-11-28 | RM-002 registration | Epic, increments, decisions and agile vocabulary recorded on branch `claude/youthful-fermat-k1vlpy` (planning documentation only) | Documentation only; no code changed | None |
 | 2026-11-30 | RM-002 decisions | Owner resolved E03 (birth dates), E05 (barycentres for R1.0; physical centres to backlog) and E10 (service, now with interactive and batch lanes). Added increment P2b (Chiron) and a concrete E09 proposal. Verified that `jplephem==2.24` evaluates only SPK types 2/3, so Chiron needs a type-21 reader. | Documentation only; source inspection | None |
 | 2026-11-30 | RM-002 decisions | Owner resolved E01 including Chiron (P2b in R1.0 scope). Clarified in E09 that data expiry degrades to the labelled modelled tier rather than failing. | Documentation only | None |
+| 2026-11-30 | RM-002 decisions | Owner resolved E09: `best-available-v1` tiered time policy; twice-yearly refresh as an improvement, not a blocker. | Documentation only | None |
 
 A roadmap-registration entry is planning administration, not increment delivery.
 
 ## Next action
 
-The owner resolves the remaining open decisions, starting with E09.
-E01 (with Chiron), E03, E05 and E10 were resolved on 2026-11-30. Then request the first RM-002-P1 story. Recording this plan
+The owner resolves the remaining open decisions, E02, E04, E06–E08 and E11–E20.
+E01 (with Chiron), E03, E05, E09 and E10 were resolved on 2026-11-30. Then request the first RM-002-P1 story. Recording this plan
 does not authorise implementation, application-repository changes, merge, publication or
 deployment.
