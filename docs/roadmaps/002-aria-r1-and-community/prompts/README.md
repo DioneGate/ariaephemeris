@@ -9,8 +9,7 @@ only when the owner requests it. Do not create placeholder files.
 
 | Story | Title | Increment | Type | Depends on | Evidence tier | Status | Branch / PR / evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-
-No stories have been generated yet.
+| [RM-002/001](001-reproducible-green-baseline.md) | Reproducible green baseline | RM-002-P1 | Story | E01–E20 resolved | Release-grade | Ready | Not started |
 
 Numbering is consecutive across the whole roadmap: RM-002/001, RM-002/002, and so on. These are
 unrelated to RM-001 prompt numbers and to any similarly numbered item in the Aria Galaxy
