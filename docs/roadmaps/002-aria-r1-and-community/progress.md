@@ -60,16 +60,18 @@ RM-002-P1.
 | 2026-11-30 | RM-002 decisions | Owner resolved E01 including Chiron (P2b in R1.0 scope). Clarified in E09 that data expiry degrades to the labelled modelled tier rather than failing. | Documentation only | None |
 | 2026-11-30 | RM-002 decisions | Owner resolved E09: `best-available-v1` tiered time policy; twice-yearly refresh as an improvement, not a blocker. | Documentation only | None |
 | 2026-11-30 | RM-002 decisions; RM-002/001 | Owner accepted all remaining suggestions: E02, E04, E06–E08 and E11–E20 resolved. All 20 decisions are now resolved. Generated story [RM-002/001](prompts/001-reproducible-green-baseline.md) (Ready, not started). | Documentation only | None |
+| 2026-12-01 | RM-002/001 | Baseline replay delivered on `docs/rm-002-001-green-baseline` as [PR #21](https://github.com/DioneGate/ariaephemeris/pull/21); owner merged it into `main` at `efad436`. See the baseline section below. | Release-grade baseline passed: 237 tests (3 optional centre skips), seven qualification gates, opposition check, build and package smoke | None |
+| 2026-12-01 | RM-002/001 → Done; RM-002/002 | Recorded the verified merge (RM-002/001 **Done**). Generated story [RM-002/002 lunar nodes and mean Lilith](prompts/002-lunar-nodes-and-mean-lilith.md) (Ready, not started). RM-002-P1 stays In progress: the application call inventory and the workflow consolidation remain. | Documentation only | None |
 
 A roadmap-registration entry is planning administration, not increment delivery.
 
 ## Next action
 
-All decisions E01–E20 are resolved (2026-11-30). The next bounded task is
-[RM-002/001 reproducible green baseline](prompts/001-reproducible-green-baseline.md), which is
-Ready. RM-001 decision D01 remains as recorded in RM-001; E05 supersedes it for the R1.0 scope
-only. Recording this plan does not authorise implementation, application-repository changes,
-merge, publication or deployment.
+RM-002/001 is Done (merged in PR #21 at `efad436`). The next bounded task is
+[RM-002/002 lunar nodes and mean Lilith](prompts/002-lunar-nodes-and-mean-lilith.md), which is
+Ready. RM-002-P1 remains In progress until the read-only application call inventory and the
+workflow consolidation are delivered; neither blocks RM-002/002. Recording this plan does not
+authorise implementation, application-repository changes, merge, publication or deployment.
 
 ## R1.0 baseline replay — RM-002/001, 1 December 2026
 
@@ -119,3 +121,7 @@ generated report contains each body's maxima. Report SHA-256:
 `c4fec5872a92eb59445e5e9d8263ab8c5e95e9ec4fc2408106d385e364b6ef32`. These are measured sample comparisons.
 
 RM-002/001 is In review. P1 remains In progress.
+
+**Merge record (1 December 2026):** the owner merged PR #21 into `main` as merge commit
+`efad436` (branch commit `4052777`). No engine source changed in the merge. RM-002/001 is now
+Done. RM-002-P1 remains In progress.

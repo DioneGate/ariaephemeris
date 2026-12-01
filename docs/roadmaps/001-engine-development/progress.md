@@ -414,3 +414,10 @@ The [D03/D04 launch policy and coverage evidence](p2-civil-time-launch-policy.md
 defines supported behaviour by operation. The original-source replay passed
 37 focused tests with the pinned DE442 short kernel and Bulletin A snapshot.
 P2 remains In progress for broader qualification and commercial acceptance.
+
+**Merge record (recorded 1 December 2026):** delivered in PR #20, merged into `main` as
+`45703f3`. The civil launch tests (`tests/integration/test_civil_launch_coverage.py`) passed again on
+merged `main` in the RM-002/001 baseline replay (237 passed; see
+[RM-002 progress](../002-aria-r1-and-community/progress.md)). RM-001/014 is Done at story level.
+RM-001-P2 and commercial acceptance remain open. The owner resolved D03/D04 for the R1.0 scope
+through RM-002 decisions E03 and E04.
