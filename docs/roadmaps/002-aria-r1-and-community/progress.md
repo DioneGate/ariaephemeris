@@ -70,3 +70,52 @@ All decisions E01–E20 are resolved (2026-11-30). The next bounded task is
 Ready. RM-001 decision D01 remains as recorded in RM-001; E05 supersedes it for the R1.0 scope
 only. Recording this plan does not authorise implementation, application-repository changes,
 merge, publication or deployment.
+
+## R1.0 baseline replay — RM-002/001, 1 December 2026
+
+Engine baseline: [`45703f3`](https://github.com/DioneGate/ariaephemeris/commit/45703f3bef549086fe57a2707a26162a2cb8aa22),
+including merged PR #20. The roadmap commits were carried forward from
+`8322e5b` onto `docs/rm-002-001-green-baseline`. No engine source, qualification
+gates, workflows or tests changed.
+
+Linux x86_64, Python 3.12.14, `requirements/development.lock` SHA-256
+`4e36222076a84b636ece16f2761500c2011265a4487ca53c6f030d3c7f491b98`;
+`pip freeze --all` SHA-256
+`d821a848fe9638e2ef040442537d025696ee4b0e684f37292bb913e7c23e076e`.
+Pinned runtime: NumPy 2.5.3, PyERFA 2.0.1.5, jplephem 2.24, tzdata 2026.6.
+Reference stack: Skyfield 1.55, SpiceyPy 8.2.0, SciPy 1.18.1.
+
+| Command | Result |
+| --- | --- |
+| `python -m pip install -r requirements/development.lock` and `python -m pip install --no-deps -e .` | Passed |
+| `ruff check .`, `ruff format --check .`, `mypy`, `python tools/audit.py` | Passed |
+| `pytest -q -m 'not kernel'` | 179 passed, 61 deselected |
+| `ariaephemeris install-data .artifacts/rm002-001 --source .artifacts/de442s.bsp` | Passed, DE442s SHA-256 `54d97562a5b094d298b1b8eafa5a2e17e3e010ce85e1a366d07f003ad159323c` |
+| `ARIA_KERNEL=.artifacts/rm002-001/de442s.bsp ARIA_CIVIL_EOP=.artifacts/eop/finals2000A.all pytest -q -rs` | 237 passed, 3 optional centre tests skipped |
+| `python tools/datasets/qualify_oppositions.py --kernel .artifacts/rm002-001/de442s.bsp --output .artifacts/rm002-001/oppositions.json` | Passed, 37 oppositions across 1900/2000/2099, maximum difference 0.04112 s |
+| `python -m build` and `ARIA_KERNEL=.artifacts/rm002-001/de442s.bsp python tools/package_smoke.py` | Passed, clean wheel and sdist installs, licence payload and CLI smoke checks |
+
+The three skips were one six-centre integration case without `ARIA_CENTRES_DIR`
+and two single-centre cases without `ARIA_CENTRE_BODY` / `ARIA_CENTRE_KERNEL`.
+E05 excludes these kernels from the R1.0 barycentre baseline.
+
+The earlier unpinned deflection failure is non-reproducible on the supported
+environment. The independent equation's maximum component residual was
+`6.11e-15` against the existing `1e-13` tolerance. The historical run did not
+record enough package detail to isolate the cause of that historical result.
+The pinned run also collected the previously unavailable SpiceyPy tests.
+
+The full suite used the original pinned Bulletin A snapshot for the civil launch
+tests, SHA-256 `9f01acb5a8b50465913ad423212d409f309e4a7b9401197a52fe258304417fb0`.
+The supplementary opposition report SHA-256 was
+`068a3a6f1e0a7f0102f4b4be9b20e55b424444450c4e194c5c41f018bc20f1fb`.
+
+The full primary qualification command was
+`python tools/datasets/qualify.py --kernel .artifacts/rm002-001/de442s.bsp --output .artifacts/rm002-001/qualification.json`.
+All seven gates passed across 4,712 epochs per body and 643 events in 36
+declared windows. Maximum matched apparent direction difference was
+4.794e-06 arcsec and maximum event timing difference was 0.04148 s. The
+generated report contains each body's maxima. Report SHA-256:
+`c4fec5872a92eb59445e5e9d8263ab8c5e95e9ec4fc2408106d385e364b6ef32`. These are measured sample comparisons.
+
+RM-002/001 is In review. P1 remains In progress.
