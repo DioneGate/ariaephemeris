@@ -41,7 +41,11 @@ Time inputs accept explicit UTC, TT, TDB or UT1 and two-part Julian dates. Unres
 Add `points` to a position or chart request to receive `north_node_mean`, `south_node_mean`, `north_node_true`, `south_node_true` and `black_moon_lilith_mean`. Each returns its tropical ecliptic longitude, latitude, signed rate, motion and a versioned definition. Mean points use the IERS 2003 lunar mean elements; the true node is the osculating node of the DE geocentric lunar orbit. Requests with points use the v2 JSON schemas; requests without points are unchanged. See [conventions](docs/conventions.md) and the [point algorithms](docs/algorithms/README.md#lunar-points-rm-002002).
 
 ```python
-request = PositionRequest(TimeInput(jd=(2451545.0, 0.0), scale="TT"), bodies=(), points=("north_node_true", "black_moon_lilith_mean"))
+request = PositionRequest(
+    TimeInput(jd=(2451545.0, 0.0), scale="TT"),
+    bodies=(),
+    points=("north_node_true", "black_moon_lilith_mean"),
+)
 ```
 
 ## Birth-time uncertainty
