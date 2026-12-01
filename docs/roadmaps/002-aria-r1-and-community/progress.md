@@ -176,5 +176,5 @@ exact original (SHA-256 `9f01acb5a8b50465913ad423212d409f309e4a7b9401197a52fe258
 restored from the CI artefact `eop-original-v1` and installed with `--source`. That artefact has
 finite retention, so the original needs a durable archive.
 
-RM-002/002 is In progress until its PR is opened, then In review. RM-002-P2 remains Planned;
+RM-002/002 is In review in [PR #23](https://github.com/DioneGate/ariaephemeris/pull/23). RM-002-P2 remains Planned;
 RM-002/003 (angles, Vertex, sect, Fortune) has not been generated.

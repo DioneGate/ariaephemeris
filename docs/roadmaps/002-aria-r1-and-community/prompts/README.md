@@ -10,7 +10,7 @@ only when the owner requests it. Do not create placeholder files.
 | Story | Title | Increment | Type | Depends on | Evidence tier | Status | Branch / PR / evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [RM-002/001](001-reproducible-green-baseline.md) | Reproducible green baseline | RM-002-P1 | Story | E01–E20 resolved | Release-grade | **Done** | Merged in [PR #21](https://github.com/DioneGate/ariaephemeris/pull/21) at `efad436` (1 Dec 2026); [baseline evidence](../progress.md#r10-baseline-replay--rm-002001-1-december-2026) |
-| [RM-002/002](002-lunar-nodes-and-mean-lilith.md) | Lunar nodes and mean Lilith | RM-002-P2 | Story | RM-002/001 Done; E01, E04, E07, E12, E14 | Pilot-grade | In progress | Implemented on `claude/youthful-fermat-k1vlpy` (`0ce665f`); [evidence](../progress.md#rm-002002-lunar-nodes-and-mean-lilith--1-december-2026). PR pending |
+| [RM-002/002](002-lunar-nodes-and-mean-lilith.md) | Lunar nodes and mean Lilith | RM-002-P2 | Story | RM-002/001 Done; E01, E04, E07, E12, E14 | Pilot-grade | In review | [PR #23](https://github.com/DioneGate/ariaephemeris/pull/23) (`0ce665f`); [evidence](../progress.md#rm-002002-lunar-nodes-and-mean-lilith--1-december-2026) |
 
 Numbering is consecutive across the whole roadmap: RM-002/001, RM-002/002, and so on. These are
 unrelated to RM-001 prompt numbers and to any similarly numbered item in the Aria Galaxy
