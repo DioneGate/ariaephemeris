@@ -1,0 +1,95 @@
+{
+  "definitions": {
+    "black_moon_lilith_mean": "mean-apogee-iers2003-v1",
+    "north_node_mean": "mean-node-iers2003-v1",
+    "north_node_true": "true-node-osculating-geocentric-v1",
+    "south_node_mean": "south-node-mean-v1",
+    "south_node_true": "south-node-true-v1"
+  },
+  "diagnostics_not_gated": {
+    "engine_ecliptic_j2000_vs_horizons_unconverted_arcsec": 0.4741477185916665,
+    "meeus_apogee_arcsec": 0.35825975064653903,
+    "meeus_node_arcsec": 0.12500363245635526,
+    "note": "Meeus uses a different lunar theory. The unconverted engine-versus-Horizons figure shows the IAU 2006 versus IAU76 ecliptic convention difference; it is not a numerical defect."
+  },
+  "epoch_policy": {
+    "count": 3000,
+    "grid": 2000,
+    "interval_tt_jd": [
+      2415020.5,
+      2488434.5
+    ],
+    "seed": 20261201,
+    "seeded_random": 1000
+  },
+  "gates": {
+    "mean_rate_vs_analytic_deg_day": {
+      "limit": 1e-06,
+      "measured_max": 9.924924999904494e-08,
+      "passed": true
+    },
+    "mean_rate_vs_central_difference_deg_day": {
+      "limit": 1e-06,
+      "measured_max": 9.367653319714009e-08,
+      "passed": true
+    },
+    "mean_vs_iers2010_deg": {
+      "limit": 1e-09,
+      "measured_max": 3.069544618483633e-10,
+      "passed": true
+    },
+    "scalar_vs_batch_deg": {
+      "limit": 1e-12,
+      "measured_max": 0.0,
+      "passed": true
+    },
+    "south_offset_deg": {
+      "limit": 1e-12,
+      "measured_max": 5.684341886080802e-14,
+      "passed": true
+    },
+    "true_node_vs_horizons_arcsec": {
+      "limit": 1.0,
+      "measured_max": 0.00025754901571417577,
+      "passed": true
+    },
+    "true_node_vs_independent_deg": {
+      "limit": 1e-09,
+      "measured_max": 1.9952040020143613e-11,
+      "passed": true
+    },
+    "true_rate_vs_central_difference_deg_day": {
+      "limit": 0.0001,
+      "measured_max": 4.0313826352167403e-07,
+      "passed": true
+    }
+  },
+  "horizons": {
+    "cases": 224,
+    "fixture": "data/fixtures/horizons/lunar-nodes/lunar-node-reference-v1.json",
+    "fixture_sha256": "d6b4e991bf68c72164063f554bd1d96075fc6a2cac3fe2affe0d9496aea4670d",
+    "max_station_abs_arcsec": 0.0001760467739586602,
+    "station_cases": 24
+  },
+  "kernel_sha256": "54d97562a5b094d298b1b8eafa5a2e17e3e010ce85e1a366d07f003ad159323c",
+  "per_point": {
+    "black_moon_lilith_mean": {
+      "max_rate_vs_analytic_deg_day": 9.924924999904494e-08,
+      "max_vs_iers2010_deg": 3.069544618483633e-10
+    },
+    "north_node_mean": {
+      "max_rate_vs_analytic_deg_day": 4.486806343129146e-10,
+      "max_vs_iers2010_deg": 6.821210263296962e-13
+    }
+  },
+  "report": "rm-002-002-lunar-points-qualification-v1",
+  "scope": "Measured sample comparisons only; not a continuous error bound or absolute physical accuracy.",
+  "status": "passed",
+  "versions": {
+    "ariaephemeris": "0.1.0",
+    "jplephem": "2.24",
+    "numpy": "2.5.3",
+    "pyerfa": "2.0.1.5",
+    "python": "3.12.3"
+  }
+}

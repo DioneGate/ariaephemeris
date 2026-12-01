@@ -36,6 +36,14 @@ with Ephemeris(".artifacts/de442s.bsp") as engine:
 
 Time inputs accept explicit UTC, TT, TDB or UT1 and two-part Julian dates. Unresolved DST folds/gaps are rejected. Strict chart calculations require supplied DUT1 or delta-T; strict topocentric calculations also require polar motion. Pre-1972 civil UTC is rejected by default; use explicit TT/UT1 or opt in to the versioned historical civil-to-UT1 approximation. IANA timezone rules use checksum-pinned tzdata 2026.6 (2026f), independently of the host database. Approximate/unknown times retain quality metadata and cannot produce precise houses/angles. See [civil-time policies](docs/time-policies.md). Future UTC beyond the pinned leap-table expiry is rejected in strict mode. Non-strict assumptions are reported in metadata. See [conventions](docs/conventions.md).
 
+## Lunar nodes and mean Lilith
+
+Add `points` to a position or chart request to receive `north_node_mean`, `south_node_mean`, `north_node_true`, `south_node_true` and `black_moon_lilith_mean`. Each returns its tropical ecliptic longitude, latitude, signed rate, motion and a versioned definition. Mean points use the IERS 2003 lunar mean elements; the true node is the osculating node of the DE geocentric lunar orbit. Requests with points use the v2 JSON schemas; requests without points are unchanged. See [conventions](docs/conventions.md) and the [point algorithms](docs/algorithms/README.md#lunar-points-rm-002002).
+
+```python
+request = PositionRequest(TimeInput(jd=(2451545.0, 0.0), scale="TT"), bodies=(), points=("north_node_true", "black_moon_lilith_mean"))
+```
+
 ## Birth-time uncertainty
 
 `engine.birth_time_analysis(request, samples=9)` and CLI `birth-time-analysis`
@@ -77,7 +85,7 @@ The source files have passed checksum/segment and same-source CSPICE evaluator c
 
 ## Current limits
 
-Sidereal ayanamsas, lunar nodes/apogees, minor bodies, additional houses, eclipses, compact packs, HTTP and browser/native runtimes are planned. They are not approximated by placeholders. Compact pack size targets remain unmeasured. Apparent longitude rates use a documented, independently checked five-point derivative of the complete correction pipeline; geometric rates use source velocity and frame motion.
+Sidereal ayanamsas, osculating/interpolated lunar apogees, minor bodies, additional houses, eclipses, compact packs, HTTP and browser/native runtimes are planned. They are not approximated by placeholders. Compact pack size targets remain unmeasured. Apparent longitude rates use a documented, independently checked five-point derivative of the complete correction pipeline; geometric rates use source velocity and frame motion.
 
 Event searches split brackets at rate extrema, include endpoints and report conditioning, budgets and cancellation. The reference report records tested completeness windows; arbitrary intervals are not guaranteed complete by a formal proof. Ill-conditioned contacts carry no universal timing guarantee.
 

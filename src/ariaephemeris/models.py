@@ -145,12 +145,16 @@ class PositionRequest:
     zodiac: str = "tropical"
     dataset_id: str | None = None
     profile: str = "reference"
+    points: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if not isinstance(self.strict, bool):
             raise AriaError("INVALID_REQUEST", "strict must be boolean")
         object.__setattr__(self, "time", TimeInput.parse(self.time))
         object.__setattr__(self, "bodies", tuple(self.bodies))
+        if isinstance(self.points, str) or not isinstance(self.points, (tuple, list)):
+            raise AriaError("INVALID_REQUEST", "points must be a list of point IDs")
+        object.__setattr__(self, "points", tuple(self.points))
 
     @classmethod
     def parse(cls, value: Any) -> "PositionRequest":
@@ -181,12 +185,35 @@ class BodyPosition:
 
 
 @dataclass(frozen=True)
+class PointPosition:
+    """A calculated point (RM-002/002). It has no NAIF target, distance or ICRS vector."""
+
+    point: str
+    definition: str
+    longitude_deg: float
+    latitude_deg: float
+    longitude_rate_deg_day: float
+    motion: str
+    frame: str
+    point_origin: str
+    position_mode: str
+
+
+def _without_empty_points(d: dict[str, Any]) -> dict[str, Any]:
+    # Requests without points keep the exact v1 result shape.
+    if not d.get("points"):
+        d.pop("points", None)
+    return d
+
+
+@dataclass(frozen=True)
 class PositionsResult:
     metadata: dict[str, Any]
     bodies: tuple[BodyPosition, ...]
+    points: tuple[PointPosition, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        return _without_empty_points(asdict(self))
 
 
 @dataclass(frozen=True)
@@ -217,7 +244,9 @@ class ChartResult:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        _without_empty_points(d["positions"])
+        return d
 
 
 @dataclass(frozen=True)
