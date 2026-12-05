@@ -126,7 +126,7 @@ planning only. They are not commitments or measured velocity.
 | Increment | Outcome | Depends on | Size | Status | Community dividend |
 | --- | --- | --- | --- | --- | --- |
 | RM-002-P1 | **Sprint 0 — decisions and green baseline** | — | S | In progress | Public decision log; reproducible CI qualification |
-| RM-002-P2 | **Chart points**: nodes, Lilith, angles with rates, Vertex, Fortune, sect | P1 decisions and baseline (done) | M | Planned | Reference-tested "how to add a point" pattern |
+| RM-002-P2 | **Chart points**: nodes, Lilith, angles with rates, Vertex, Fortune, sect | P1 decisions and baseline (done) | M | In progress | Reference-tested "how to add a point" pattern |
 | RM-002-P2b | **Chiron**: a type-21 SPK reader, pinned Horizons data, qualification | P1 decisions and baseline (done); can run alongside P2 | S–M | Planned | The pattern for every future asteroid and centaur |
 | RM-002-P3 | **Placidus** and a house-system contract | P1 | S | Planned | Pluggable house-system interface for contributors |
 | RM-002-P4 | **Everyday time for real users**: pre-1972 births, future dates, data updates | P1 | M | Planned | Documented time policy and data-update runbook |

@@ -176,5 +176,18 @@ exact original (SHA-256 `9f01acb5a8b50465913ad423212d409f309e4a7b9401197a52fe258
 restored from the CI artefact `eop-original-v1` and installed with `--source`. That artefact has
 finite retention, so the original needs a durable archive.
 
-RM-002/002 is In review in [PR #23](https://github.com/DioneGate/ariaephemeris/pull/23). RM-002-P2 remains Planned;
+RM-002/002 is In review in [PR #23](https://github.com/DioneGate/ariaephemeris/pull/23).
+
+**CI note (5 December 2026):** the two automatic `eop012.yml` runs on PR #23 failed before any
+test ran. Both pinned-data caches had expired, the artefact-restore step runs only on manual
+dispatch, and `install-eop` correctly refused the changed live USNO file. A manual dispatch on
+the PR head `fb66082` with `source_artifact_run_id=44876605458` (run
+[47496229647](https://github.com/DioneGate/ariaephemeris/actions/runs/47496229647)) restored the
+exact pinned original and passed: 24 tests, and `qualify_eop.py` passed. The same run uploaded a
+fresh `eop-original-v1` artefact, which expires on 5 March 2027. All other PR #23 checks passed,
+including the real-kernel qualification.
+
+**Merge record (5 December 2026):** the owner merged PR #23 into `main` as `a46c3e2`.
+RM-002/002 is Done. RM-002-P2 remains In progress until RM-002/004 (angle rates, DSC/IC, Vertex,
+sect, Part of Fortune) is delivered. RM-002-P2 remains Planned;
 RM-002/003 (angles, Vertex, sect, Fortune) has not been generated.
