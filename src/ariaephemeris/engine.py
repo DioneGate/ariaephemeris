@@ -23,10 +23,12 @@ from .models import (
     Event,
     EventRequest,
     Observer,
+    PointPosition,
     PositionRequest,
     PositionsResult,
     TimeInput,
 )
+from .points import ECLIPTIC_FRAMES, POINT_DEFINITIONS, point_coordinates
 from .positions import coordinates
 from .sources import Kernel
 from .sources.centres import PhysicalCentreKernel
@@ -200,8 +202,19 @@ class Ephemeris:
             raise AriaError("DATA_UNAVAILABLE", "Dataset identity mismatch")
         if not np.isfinite(r.stationary_band_deg_day) or r.stationary_band_deg_day < 0:
             raise AriaError("INVALID_REQUEST", "Stationary band must be finite and nonnegative")
-        if not r.bodies or len(set(r.bodies)) != len(r.bodies):
-            raise AriaError("INVALID_REQUEST", "Bodies must be nonempty and unique")
+        if (not r.bodies and not r.points) or len(set(r.bodies)) != len(r.bodies):
+            raise AriaError(
+                "INVALID_REQUEST", "Bodies must be unique and nonempty unless points are requested"
+            )
+        if len(set(r.points)) != len(r.points):
+            raise AriaError("INVALID_REQUEST", "Points must be unique")
+        for point in r.points:
+            if point not in POINT_DEFINITIONS:
+                raise AriaError("INVALID_REQUEST", f"Unknown point: {point}")
+        if r.points and r.origin == "heliocentric":
+            raise AriaError("INVALID_REQUEST", "Lunar points are geocentric by definition")
+        if r.points and r.frame not in ECLIPTIC_FRAMES:
+            raise AriaError("UNSUPPORTED_FRAME", "Calculated points require an ecliptic frame")
         for body in r.bodies:
             if body not in BODY_IDS:
                 raise AriaError("UNSUPPORTED_BODY", body)
@@ -280,6 +293,40 @@ class Ephemeris:
                         (float(vec[i, 0]), float(vec[i, 1]), float(vec[i, 2])),
                     )
                 )
+        point_rows: list[list[PointPosition]] = [[] for _ in times]
+        for point in request.points:
+            plon, plat, prate = point_coordinates(self.kernel, point, times, request.frame)
+            for i in range(len(times)):
+                rr = float(prate[i])
+                point_rows[i].append(
+                    PointPosition(
+                        point,
+                        POINT_DEFINITIONS[point],
+                        float(plon[i]),
+                        float(plat[i]),
+                        rr,
+                        "stationary"
+                        if abs(rr) <= request.stationary_band_deg_day
+                        else ("retrograde" if rr < 0 else "direct"),
+                        request.frame,
+                        "geocentric",
+                        "definition",
+                    )
+                )
+        point_meta: dict[str, Any] = (
+            {
+                "point_definitions": {p: POINT_DEFINITIONS[p] for p in request.points},
+                "point_origin": "geocentric",
+                "point_position_mode": "definition",
+                "point_rate_method": "five-point-definition-86.4s",
+                "point_sources": {
+                    "mean": "IERS Conventions 2003 fundamental arguments via ERFA faom03/fal03/faf03",
+                    "true": "osculating node from DE geometric geocentric Moon state",
+                },
+            }
+            if request.points
+            else {}
+        )
         return tuple(
             PositionsResult(
                 {
@@ -320,12 +367,14 @@ class Ephemeris:
                         if request.profile == "planet-centres-v1"
                         else {}
                     ),
+                    **point_meta,
                     "time": t.metadata(),
                     "warnings": sorted(set(notes + t.quality["warnings"])),
                 },
                 tuple(row),
+                tuple(prow),
             )
-            for t, row in zip(times, rows, strict=True)
+            for t, row, prow in zip(times, rows, point_rows, strict=True)
         )
 
     def positions(self, request: PositionRequest | dict[str, Any]) -> PositionsResult:
@@ -358,6 +407,8 @@ class Ephemeris:
             raise AriaError(
                 "INVALID_REQUEST", "V1 birth-time analysis supports geocentric positions only"
             )
+        if r.points:
+            raise AriaError("INVALID_REQUEST", "V1 birth-time analysis does not sample points")
         self._validate(r)
         centre = resolve(ti, r.strict)
         offsets = np.linspace(-width, width, samples)
@@ -463,8 +514,14 @@ class Ephemeris:
             aa,
             cc,
             house_system,
-            {b.body: astrology.membership(b.longitude_deg, cc) for b in ps.bodies},
-            {b.body: astrology.sign(b.longitude_deg) for b in ps.bodies},
+            {
+                **{b.body: astrology.membership(b.longitude_deg, cc) for b in ps.bodies},
+                **{p.point: astrology.membership(p.longitude_deg, cc) for p in ps.points},
+            },
+            {
+                **{b.body: astrology.sign(b.longitude_deg) for b in ps.bodies},
+                **{p.point: astrology.sign(p.longitude_deg) for p in ps.points},
+            },
             self.aspects(ps, aspect_rules),
             {
                 "angle_algorithm": "horizon-ecliptic-intersection-v1",

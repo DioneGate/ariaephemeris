@@ -125,3 +125,56 @@ RM-002/001 is In review. P1 remains In progress.
 **Merge record (1 December 2026):** the owner merged PR #21 into `main` as merge commit
 `efad436` (branch commit `4052777`). No engine source changed in the merge. RM-002/001 is now
 Done. RM-002-P1 remains In progress.
+
+## RM-002/002 lunar nodes and mean Lilith — 1 December 2026
+
+Implementation commit `0ce665f` (README example formatting follow-up `fd37123`), on top of
+the PR #22 roadmap commits over `main` at `efad436`. Linux x86_64, Python 3.12.3 (uv-managed
+virtual environment), `requirements/development.lock` SHA-256
+`4e36222076a84b636ece16f2761500c2011265a4487ca53c6f030d3c7f491b98`; NumPy 2.5.3,
+PyERFA 2.0.1.5, jplephem 2.24. DE442s installed by `ariaephemeris install-data`, SHA-256
+`54d97562a5b094d298b1b8eafa5a2e17e3e010ce85e1a366d07f003ad159323c`.
+
+**Delivered:** five points (`north_node_mean`, `south_node_mean`, `north_node_true`,
+`south_node_true`, `black_moon_lilith_mean`) in `src/ariaephemeris/points/`. They are available
+through positions, batches, charts (signs and houses) and the CLI. The change also adds v2
+request and result schemas, 224 frozen JPL Horizons lunar osculating-element cases in
+`data/fixtures/horizons/lunar-nodes/` (acquired 1 December 2026 by
+`tools/datasets/acquire_lunar_node_fixtures.py`, fixture SHA-256
+`d6b4e991bf68c72164063f554bd1d96075fc6a2cac3fe2affe0d9496aea4670d`), and
+`tools/datasets/qualify_points.py`. Birth-time analysis explicitly rejects points.
+
+All commands below ran on commit `0ce665f`:
+
+| Command | Result |
+| --- | --- |
+| `ruff check .`, `mypy`, `python tools/audit.py` | Passed |
+| `ruff format --check .` | One file (a README code example) needed formatting; fixed in `fd37123` and re-checked: passed |
+| `pytest -q -m 'not kernel'` | 187 passed, 75 deselected |
+| `ARIA_KERNEL=.artifacts/de442s.bsp ARIA_CIVIL_EOP=<pinned Bulletin A snapshot> pytest -q -rs` | 259 passed, 3 optional centre tests skipped |
+| `python tools/datasets/qualify.py --kernel .artifacts/de442s.bsp --output …/qualification.json` | Passed, all seven gates (9 min 36 s); report SHA-256 `b7df970a3a6ca8cae7b619cf3a01b0a89fc5c551107bce907e6a3dd360ec0843` |
+| `python tools/datasets/qualify_oppositions.py --kernel .artifacts/de442s.bsp --output …/oppositions.json` | Passed; report SHA-256 `068a3a6f1e0a7f0102f4b4be9b20e55b424444450c4e194c5c41f018bc20f1fb`, identical to the RM-002/001 baseline |
+| `python tools/datasets/qualify_points.py --kernel .artifacts/de442s.bsp --output …/points.json` | Passed, all eight point gates; report SHA-256 `55a0ac10a3cfba28bb8d202d9b677200f5655c8d74e74888bf8a62a351b50f9d`, committed as [`docs/validation/lunar-points-002.json`](../../validation/lunar-points-002.json) |
+| `python -m build` and `ARIA_KERNEL=.artifacts/de442s.bsp python tools/package_smoke.py` | Passed |
+
+Point gates (measured maximum / limit): mean points versus the IERS 2010 text 3.07e-10° / 1e-9°;
+mean rates versus the analytic derivative 9.9e-8 / 1e-6 °/day; south versus north + 180°
+5.7e-14° / 1e-12°; scalar versus batch 0 / 1e-12°; true node versus an independent jplephem
+implementation 2.0e-11° / 1e-9°; true-node rate 4.0e-7 / 1e-4 °/day; mean rates in other frames
+9.4e-8 / 1e-6 °/day; true node versus Horizons in Horizons' J2000 ecliptic 0.00026″ / 1″
+(0.00018″ at the 24 station cases). Not gated: Meeus differences of up to 0.13″ (node) and
+0.36″ (apogee); the unconverted engine `ecliptic_j2000` versus Horizons difference of 0.47″ is
+the IAU 2006 versus IAU76 ecliptic convention.
+
+The first point-qualification run failed the south-node gate (5.7e-11°) because south rates
+were differentiated separately. South nodes are now derived exactly from their north node.
+The gate was not relaxed.
+
+**Earth-orientation data note:** `ariaephemeris install-eop` can no longer reproduce the pinned
+snapshot from its live USNO URL (`DATA_INTEGRITY_ERROR`, size mismatch), as designed. The
+exact original (SHA-256 `9f01acb5a8b50465913ad423212d409f309e4a7b9401197a52fe258304417fb0`) was
+restored from the CI artefact `eop-original-v1` and installed with `--source`. That artefact has
+finite retention, so the original needs a durable archive.
+
+RM-002/002 is In review in [PR #23](https://github.com/DioneGate/ariaephemeris/pull/23). RM-002-P2 remains Planned;
+RM-002/003 (angles, Vertex, sect, Fortune) has not been generated.

@@ -18,6 +18,20 @@ These formulas are Aria's independent spherical derivation, not a translation of
 
 Equal cusps: c[k]=(ASC+30k) mod360. Whole-sign cusps: c[k]=(30 floor(ASC/30)+30k) mod360, k=0..11. House assignment uses circular intervals [c[k],c[k+1]); sign index=floor(λ/30). Aspect separation is |wrap180(λa−λb)|; orb is |separation−angle|. Applying iff residual×residual derivative<0; separating iff >0; near exactness or low rate gives indeterminate.
 
+## Lunar points (RM-002/002)
+
+Five calculated points are returned through the optional `points` request field: `north_node_mean`, `south_node_mean`, `north_node_true`, `south_node_true` and `black_moon_lilith_mean`. They are definitions, not observed bodies: there is no light-time, deflection, aberration, parallax, NAIF target, distance or ICRS vector.
+
+**Mean node (`mean-node-iers2003-v1`) and mean apogee (`mean-apogee-iers2003-v1`).** ERFA `faom03`, `fal03` and `faf03` give the IERS Conventions 2003 lunar fundamental arguments Ω, l and F (Simon et al. 1994, *Astron. Astrophys.* 282, 663; IERS Conventions 2010 eq. 5.43), with t in Julian centuries of TDB. Ω is the mean node. Since F = L − Ω, the mean longitude of perigee is ϖ = (F + Ω) − l, and the mean apogee is ϖ + 180°. Both are longitudes on the mean ecliptic from the mean equinox of date. Aria forms the unit vector (cos λ, sin λ, 0) in that frame, maps it to ICRS with the transpose of ERFA `ecm06`, and then applies the engine's own output-frame rotation. Nutation is therefore never added by hand. In `mean_ecliptic_of_date` the latitude is zero by definition.
+
+**True node (`true-node-osculating-geocentric-v1`).** From the geometric DE geocentric Moon state (Moon minus Earth, TDB, ICRS), h = r × v is rotated into the requested ecliptic frame. The ascending node direction is ẑ × h = (−h_y, h_x, 0), so λ = atan2(h_x, −h_y) and the latitude is zero. Only the direction of h is used, so no gravitational parameter enters. The definition is the instantaneous osculating node of a perturbed orbit; it is not a smoothed or interpolated node.
+
+**South nodes (`south-node-mean-v1`, `south-node-true-v1`).** Exact antipodes of the corresponding north node: λ + 180°, mirrored latitude, identical rate.
+
+**Rates.** The five-point centred difference over ±0.002 TT day (h = 0.001 day) of the complete definition, including frame rotation, on circular offsets. Measured agreement: mean points against the analytic IERS polynomial derivative within 1e−7 °/day, which is dominated by rounding in the large polynomial arguments; true node against an independent two-point difference within 5e−7 °/day.
+
+**Independent references.** `tools/datasets/qualify_points.py` compares the engine with a second implementation of the IERS 2010 polynomials written from the published text, and with a true-node implementation that reads the SPK through jplephem without the engine's kernel class. It also compares with 224 frozen JPL Horizons osculating-element cases (`data/fixtures/horizons/lunar-nodes/`, acquired by `tools/datasets/acquire_lunar_node_fixtures.py`) in Horizons' own J2000 ecliptic (ICRF X-axis, IAU76 obliquity 84381.448″). This convention differs from the engine's IAU 2006 `ecliptic_j2000`; at the Moon's inclination of about 5°, the difference reaches about 0.47″ in the node and is reported as a convention diagnostic, not a defect. Meeus (*Astronomical Algorithms*, 2nd ed., chapters 47 and 50) mean-node and mean-perigee polynomials come from a different lunar theory; their differences are reported, never gated.
+
 ## Event search
 
 Sample at no more than min(request step,0.25)/4 days. Locate relative-longitude rate sign changes with bounded bisection and subdivide longitude brackets at those extrema. Unwrap each local phase continuously; enumerate 30° ingress targets or both branches of aspect angle; refine each crossing by bisection. Add exact/near-tolerance endpoints and recognised grazing aspect extrema; deduplicate. Report residual, iterations, bracket width and slope conditioning. Bisection is bounded by machine resolution and configured iteration limits.

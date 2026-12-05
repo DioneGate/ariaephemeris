@@ -1,0 +1,2381 @@
+{
+  "acquired_utc": "2026-12-01T19:48:45.826872+00:00",
+  "api": "https://ssd.jpl.nasa.gov/api/horizons.api",
+  "api_docs": "https://ssd-api.jpl.nasa.gov/doc/horizons.html",
+  "authority": "NASA/JPL Horizons independently executed public API",
+  "case_count": 224,
+  "cases": [
+    {
+      "id": "ARIA-LN-STRATIFIED-001",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.245221563424876,
+        "jd_tdb": 2415021.5,
+        "om_deg": 261.7774790569307
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-002",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.136904622488949,
+        "jd_tdb": 2415390.4045226,
+        "om_deg": 242.5664936695129
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-003",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.029996149642487,
+        "jd_tdb": 2415759.3090452,
+        "om_deg": 222.6639845018528
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-004",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 4.988757124688727,
+        "jd_tdb": 2416128.2135678,
+        "om_deg": 201.791839119291
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-005",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.035005042106481,
+        "jd_tdb": 2416497.1180905,
+        "om_deg": 180.9036667640913
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-006",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.15812662357766,
+        "jd_tdb": 2416866.0226131,
+        "om_deg": 161.1784568954735
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-007",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.246113888266372,
+        "jd_tdb": 2417234.9271357,
+        "om_deg": 142.1608807852813
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-008",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.2852188201799,
+        "jd_tdb": 2417603.8316583,
+        "om_deg": 123.7094860693155
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-009",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.236999426750652,
+        "jd_tdb": 2417972.7361809,
+        "om_deg": 105.3123243682508
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-010",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.110862377560448,
+        "jd_tdb": 2418341.6407035,
+        "om_deg": 86.13779848222096
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-011",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.034653398462541,
+        "jd_tdb": 2418710.5452261,
+        "om_deg": 65.7395781412741
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-012",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.015020793879685,
+        "jd_tdb": 2419079.4497487,
+        "om_deg": 45.01136404085149
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-013",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.070944790010448,
+        "jd_tdb": 2419448.3542714,
+        "om_deg": 24.49211965813379
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-014",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.20717468048908,
+        "jd_tdb": 2419817.258794,
+        "om_deg": 4.741758196708617
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-015",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.287388861525945,
+        "jd_tdb": 2420186.1633166,
+        "om_deg": 346.1338993903477
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-016",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.286729616035467,
+        "jd_tdb": 2420555.0678392,
+        "om_deg": 327.7692629583847
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-017",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.222037546117301,
+        "jd_tdb": 2420923.9723618,
+        "om_deg": 309.0550720005767
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-018",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.118008676022813,
+        "jd_tdb": 2421292.8768844,
+        "om_deg": 289.8297214336754
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-019",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.030766226753849,
+        "jd_tdb": 2421661.781407,
+        "om_deg": 269.233998411253
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-020",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.022730548444732,
+        "jd_tdb": 2422030.6859296,
+        "om_deg": 248.5314201026554
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-021",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.112310154529765,
+        "jd_tdb": 2422399.5904523,
+        "om_deg": 228.2687045958834
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-022",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.205445429661397,
+        "jd_tdb": 2422768.4949749,
+        "om_deg": 208.6245632361745
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-023",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.28156792013846,
+        "jd_tdb": 2423137.3994975,
+        "om_deg": 189.8932355537402
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-024",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.272507348054432,
+        "jd_tdb": 2423506.3040201,
+        "om_deg": 171.5565996692863
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-025",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.183185292704446,
+        "jd_tdb": 2423875.2085427,
+        "om_deg": 152.7316159398628
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-026",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.097374717866064,
+        "jd_tdb": 2424244.1130653,
+        "om_deg": 132.8276909447174
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-027",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.03399854441748,
+        "jd_tdb": 2424613.0175879,
+        "om_deg": 112.383728426845
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-028",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.045554295209328,
+        "jd_tdb": 2424981.9221106,
+        "om_deg": 91.82516488784375
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-029",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.161109431039023,
+        "jd_tdb": 2425350.8266332,
+        "om_deg": 71.48630038270913
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-030",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.243493983854965,
+        "jd_tdb": 2425719.7311558,
+        "om_deg": 52.41185826233619
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-031",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.286850673074349,
+        "jd_tdb": 2426088.6356784,
+        "om_deg": 33.73119712520106
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-032",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.268284711027823,
+        "jd_tdb": 2426457.540201,
+        "om_deg": 15.15035177297507
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-033",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.190641899701208,
+        "jd_tdb": 2426826.4447236,
+        "om_deg": 356.3516246249944
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-034",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.079817350676271,
+        "jd_tdb": 2427195.3492462,
+        "om_deg": 336.1564989964818
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-035",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.046918309590301,
+        "jd_tdb": 2427564.2537688,
+        "om_deg": 315.7712088638641
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-036",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.091113965420558,
+        "jd_tdb": 2427933.1582915,
+        "om_deg": 295.332439890702
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-037",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.174884106394519,
+        "jd_tdb": 2428302.0628141,
+        "om_deg": 275.1974043686628
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-038",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.264271575073749,
+        "jd_tdb": 2428670.9673367,
+        "om_deg": 256.239136856458
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-039",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.28791447157656,
+        "jd_tdb": 2429039.8718593,
+        "om_deg": 237.799022816614
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-040",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.229560680138652,
+        "jd_tdb": 2429408.7763819,
+        "om_deg": 219.0855130885743
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-041",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.151621666083554,
+        "jd_tdb": 2429777.6809045,
+        "om_deg": 199.7247267722991
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-042",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.049431756197161,
+        "jd_tdb": 2430146.5854271,
+        "om_deg": 179.6042035777971
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-043",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.032923874670304,
+        "jd_tdb": 2430515.4899497,
+        "om_deg": 159.1013482410119
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-044",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.106548759469694,
+        "jd_tdb": 2430884.3944724,
+        "om_deg": 138.4075010829673
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-045",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.190807677108623,
+        "jd_tdb": 2431253.298995,
+        "om_deg": 118.8968470078262
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-046",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.264953879628067,
+        "jd_tdb": 2431622.2035176,
+        "om_deg": 99.93671055487057
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-047",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.287351262810341,
+        "jd_tdb": 2431991.1080402,
+        "om_deg": 81.44253352099707
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-048",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.225292755313416,
+        "jd_tdb": 2432360.0125628,
+        "om_deg": 62.88606855562251
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-049",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.108892351293305,
+        "jd_tdb": 2432728.9170854,
+        "om_deg": 43.24220477972987
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-050",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.043018157855397,
+        "jd_tdb": 2433097.821608,
+        "om_deg": 23.00492293553433
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-051",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.046525470974523,
+        "jd_tdb": 2433466.7261307,
+        "om_deg": 2.477268437683128
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-052",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.108983210803019,
+        "jd_tdb": 2433835.6306533,
+        "om_deg": 341.8528047183607
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-053",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.222413878812914,
+        "jd_tdb": 2434204.5351759,
+        "om_deg": 322.5789102144846
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-054",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.283527968746272,
+        "jd_tdb": 2434573.4396985,
+        "om_deg": 303.9577946335315
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-055",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.268516864721494,
+        "jd_tdb": 2434942.3442211,
+        "om_deg": 285.4420410790944
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-056",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.205643518432359,
+        "jd_tdb": 2435311.2487437,
+        "om_deg": 266.6393771412149
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-057",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.078529367869224,
+        "jd_tdb": 2435680.1532663,
+        "om_deg": 247.1423713300324
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-058",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.016832217667492,
+        "jd_tdb": 2436049.0577889,
+        "om_deg": 226.6210140237017
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-059",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.036545874307279,
+        "jd_tdb": 2436417.9623116,
+        "om_deg": 205.7938738953992
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-060",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.109316028828212,
+        "jd_tdb": 2436786.8668342,
+        "om_deg": 185.6358427679212
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-061",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.21915052067032,
+        "jd_tdb": 2437155.7713568,
+        "om_deg": 166.2294739839048
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-062",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.291063330862062,
+        "jd_tdb": 2437524.6758794,
+        "om_deg": 147.679601871484
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-063",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.262991901731909,
+        "jd_tdb": 2437893.580402,
+        "om_deg": 129.4285632861781
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-064",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.164195325711363,
+        "jd_tdb": 2438262.4849246,
+        "om_deg": 110.4142021260867
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-065",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.066187024535052,
+        "jd_tdb": 2438631.3894472,
+        "om_deg": 90.7189867848744
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-066",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.008852913514388,
+        "jd_tdb": 2439000.2939698,
+        "om_deg": 70.16995686244054
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-067",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.023704110678756,
+        "jd_tdb": 2439369.1984925,
+        "om_deg": 49.24478476397964
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-068",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.139222815162297,
+        "jd_tdb": 2439738.1030151,
+        "om_deg": 29.26170433061772
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-069",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.234059059315936,
+        "jd_tdb": 2440107.0075377,
+        "om_deg": 10.11116002281739
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-070",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.28504976007935,
+        "jd_tdb": 2440475.9120603,
+        "om_deg": 351.5306571482388
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-071",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.266600808483159,
+        "jd_tdb": 2440844.8165829,
+        "om_deg": 333.2084272810173
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-072",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.151720158229148,
+        "jd_tdb": 2441213.7211055,
+        "om_deg": 314.4129388760811
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-073",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.051263041219341,
+        "jd_tdb": 2441582.6256281,
+        "om_deg": 294.3153797964746
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-074",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.006321150721401,
+        "jd_tdb": 2441951.5301508,
+        "om_deg": 273.6598649042565
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-075",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.03559942740733,
+        "jd_tdb": 2442320.4346734,
+        "om_deg": 253.0403301892801
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-076",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.152078914993703,
+        "jd_tdb": 2442689.339196,
+        "om_deg": 232.8881340860484
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-077",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.256144140947934,
+        "jd_tdb": 2443058.2437186,
+        "om_deg": 213.9203308526321
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-078",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.285915992546378,
+        "jd_tdb": 2443427.1482412,
+        "om_deg": 195.5921493635639
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-079",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.239528954356508,
+        "jd_tdb": 2443796.0527638,
+        "om_deg": 176.9974359400167
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-080",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.149257458500446,
+        "jd_tdb": 2444164.9572864,
+        "om_deg": 158.0051380216281
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-081",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.043488243218747,
+        "jd_tdb": 2444533.861809,
+        "om_deg": 137.8377995069588
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-082",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.000744495722072,
+        "jd_tdb": 2444902.7663317,
+        "om_deg": 117.1087913480471
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-083",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.079737629098145,
+        "jd_tdb": 2445271.6708543,
+        "om_deg": 96.55064231312312
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-084",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.169722110562899,
+        "jd_tdb": 2445640.5753769,
+        "om_deg": 76.69594429355999
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-085",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.26347731274366,
+        "jd_tdb": 2446009.4798995,
+        "om_deg": 57.69697306567313
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-086",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.29742762571995,
+        "jd_tdb": 2446378.3844221,
+        "om_deg": 39.37811396146628
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-087",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.225699022093548,
+        "jd_tdb": 2446747.2889447,
+        "om_deg": 20.90394821668018
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-088",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.127473395217144,
+        "jd_tdb": 2447116.1934673,
+        "om_deg": 1.306883158147044
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-089",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.044372628632008,
+        "jd_tdb": 2447485.0979899,
+        "om_deg": 341.1101648018636
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-090",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.023762722641415,
+        "jd_tdb": 2447854.0025126,
+        "om_deg": 320.5447157333252
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-091",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.115787842317356,
+        "jd_tdb": 2448222.9070352,
+        "om_deg": 299.7981919821227
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-092",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.210301346838633,
+        "jd_tdb": 2448591.8115578,
+        "om_deg": 280.41127358244
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-093",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.278422741707265,
+        "jd_tdb": 2448960.7160804,
+        "om_deg": 261.6690532167356
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-094",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.281545440176526,
+        "jd_tdb": 2449329.620603,
+        "om_deg": 243.069132537856
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-095",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.222959954829993,
+        "jd_tdb": 2449698.5251256,
+        "om_deg": 224.4476574141654
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-096",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.101625358194549,
+        "jd_tdb": 2450067.4296482,
+        "om_deg": 204.6367105666308
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-097",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.039769471774495,
+        "jd_tdb": 2450436.3341709,
+        "om_deg": 184.3157363438522
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-098",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.071151133094579,
+        "jd_tdb": 2450805.2386935,
+        "om_deg": 163.6424034465132
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-099",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.141434034920858,
+        "jd_tdb": 2451174.1432161,
+        "om_deg": 143.3078926355328
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-100",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.240359714459339,
+        "jd_tdb": 2451543.0477387,
+        "om_deg": 124.0334804030609
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-02.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-101",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.302046238426051,
+        "jd_tdb": 2451911.9522613,
+        "om_deg": 105.5159328471713
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-102",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.260034189836803,
+        "jd_tdb": 2452280.8567839,
+        "om_deg": 87.02371438654586
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-103",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.178213745853178,
+        "jd_tdb": 2452649.7613065,
+        "om_deg": 67.78322470535241
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-104",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.074849377001057,
+        "jd_tdb": 2453018.6658291,
+        "om_deg": 47.90538881984747
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-105",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.034177343065481,
+        "jd_tdb": 2453387.5703518,
+        "om_deg": 27.50447038819251
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-106",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.085789449656418,
+        "jd_tdb": 2453756.4748744,
+        "om_deg": 6.499241027921559
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-107",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.17401688272513,
+        "jd_tdb": 2454125.379397,
+        "om_deg": 346.8333905009652
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-108",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.256080381565382,
+        "jd_tdb": 2454494.2839196,
+        "om_deg": 327.7537463346308
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-109",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.292498740003627,
+        "jd_tdb": 2454863.1884422,
+        "om_deg": 309.1284439799763
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-110",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.251165441475086,
+        "jd_tdb": 2455232.0929648,
+        "om_deg": 290.6891724768441
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-111",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.12462917920448,
+        "jd_tdb": 2455600.9974874,
+        "om_deg": 271.2662629554755
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-112",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.049648582598002,
+        "jd_tdb": 2455969.9020101,
+        "om_deg": 251.0842448094665
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-113",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.045219320132494,
+        "jd_tdb": 2456338.8065327,
+        "om_deg": 230.459447067761
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-114",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.09221945939803,
+        "jd_tdb": 2456707.7110553,
+        "om_deg": 209.7640970033902
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-115",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.208956419832178,
+        "jd_tdb": 2457076.6155779,
+        "om_deg": 190.2660453204412
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-116",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.289951605031812,
+        "jd_tdb": 2457445.5201005,
+        "om_deg": 171.5641550368346
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-117",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.279521391304865,
+        "jd_tdb": 2457814.4246231,
+        "om_deg": 153.1377481128084
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-118",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.218703635502364,
+        "jd_tdb": 2458183.3291457,
+        "om_deg": 134.3343534159137
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-119",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.096195226622343,
+        "jd_tdb": 2458552.2336683,
+        "om_deg": 114.9789049508258
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-120",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.023028790745922,
+        "jd_tdb": 2458921.138191,
+        "om_deg": 94.58922755524755
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-121",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.027725952103522,
+        "jd_tdb": 2459290.0427136,
+        "om_deg": 73.58984749855973
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-122",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.104497208866132,
+        "jd_tdb": 2459658.9472362,
+        "om_deg": 53.43552645466323
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-123",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.20836672177043,
+        "jd_tdb": 2460027.8517588,
+        "om_deg": 33.95465541547672
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-124",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.285409852552716,
+        "jd_tdb": 2460396.7562814,
+        "om_deg": 15.25282818323763
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-125",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.271545816311573,
+        "jd_tdb": 2460765.660804,
+        "om_deg": 357.0455775367125
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-126",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.166700881068545,
+        "jd_tdb": 2461134.5653266,
+        "om_deg": 338.1432403625038
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-127",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.067905391806046,
+        "jd_tdb": 2461503.4698492,
+        "om_deg": 318.3932714498914
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-128",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.010442239353638,
+        "jd_tdb": 2461872.3743719,
+        "om_deg": 297.8901463487618
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-129",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.013918961647594,
+        "jd_tdb": 2462241.2788945,
+        "om_deg": 276.969659907477
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-130",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.132454029660002,
+        "jd_tdb": 2462610.1834171,
+        "om_deg": 256.8437090099375
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-131",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.235605226023392,
+        "jd_tdb": 2462979.0879397,
+        "om_deg": 237.6960784119846
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-132",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.284425689168011,
+        "jd_tdb": 2463347.9924623,
+        "om_deg": 219.1423690236193
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-133",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.272127326450899,
+        "jd_tdb": 2463716.8969849,
+        "om_deg": 200.7428589024854
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-134",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.169390215990932,
+        "jd_tdb": 2464085.8015075,
+        "om_deg": 182.0591027662875
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-135",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.061044035650692,
+        "jd_tdb": 2464454.7060302,
+        "om_deg": 162.0805868507742
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-136",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.009289772420663,
+        "jd_tdb": 2464823.6105528,
+        "om_deg": 141.4174791987036
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-137",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.039300244892324,
+        "jd_tdb": 2465192.5150754,
+        "om_deg": 120.8697248498797
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-138",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.139759054727622,
+        "jd_tdb": 2465561.419598,
+        "om_deg": 100.6756407944239
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-139",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.24682296025367,
+        "jd_tdb": 2465930.3241206,
+        "om_deg": 81.57289357502565
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-140",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.286295203036939,
+        "jd_tdb": 2466299.2286432,
+        "om_deg": 63.28566806773885
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-141",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.235364042103266,
+        "jd_tdb": 2466668.1331658,
+        "om_deg": 44.73573793006427
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-142",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.149958497891945,
+        "jd_tdb": 2467037.0376884,
+        "om_deg": 25.66513767268654
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-143",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.046166906745726,
+        "jd_tdb": 2467405.9422111,
+        "om_deg": 5.675063799253095
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-144",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 4.991342986494783,
+        "jd_tdb": 2467774.8467337,
+        "om_deg": 344.9747402845563
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-145",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.065011115503093,
+        "jd_tdb": 2468143.7512563,
+        "om_deg": 324.2837859922797
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-146",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.153378807679046,
+        "jd_tdb": 2468512.6557789,
+        "om_deg": 304.4120789691534
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-147",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.245946969668462,
+        "jd_tdb": 2468881.5603015,
+        "om_deg": 285.3132504412065
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-148",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.296463714649836,
+        "jd_tdb": 2469250.4648241,
+        "om_deg": 266.872578409887
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-149",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.243689309067236,
+        "jd_tdb": 2469619.3693467,
+        "om_deg": 248.533651430824
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-150",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.142544821368956,
+        "jd_tdb": 2469988.2738693,
+        "om_deg": 229.1003537330128
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-03.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-151",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.060397139595143,
+        "jd_tdb": 2470357.178392,
+        "om_deg": 209.0702802715525
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-152",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.034700159748849,
+        "jd_tdb": 2470726.0829146,
+        "om_deg": 188.6084946119071
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-153",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.099442824761644,
+        "jd_tdb": 2471094.9874372,
+        "om_deg": 167.8690115496815
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-154",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.195922329287987,
+        "jd_tdb": 2471463.8919598,
+        "om_deg": 148.2832692347996
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-155",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.274612331201703,
+        "jd_tdb": 2471832.7964824,
+        "om_deg": 129.5262038959213
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-156",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.28225896733775,
+        "jd_tdb": 2472201.701005,
+        "om_deg": 110.9164460203691
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-157",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.238019084392469,
+        "jd_tdb": 2472570.6055276,
+        "om_deg": 92.3161149200782
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-158",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.121155984214208,
+        "jd_tdb": 2472939.5100503,
+        "om_deg": 72.87166504901212
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-159",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.037707147098081,
+        "jd_tdb": 2473308.4145729,
+        "om_deg": 52.72318894938604
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-160",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.050758913653897,
+        "jd_tdb": 2473677.3190955,
+        "om_deg": 31.92098357044435
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-161",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.101367674811869,
+        "jd_tdb": 2474046.2236181,
+        "om_deg": 11.57055753188073
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-162",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.195453230320667,
+        "jd_tdb": 2474415.1281407,
+        "om_deg": 351.9560888493849
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-163",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.282813018229103,
+        "jd_tdb": 2474784.0326633,
+        "om_deg": 333.1655392348845
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-164",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.268539400249354,
+        "jd_tdb": 2475152.9371859,
+        "om_deg": 314.7492695719514
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-165",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.196697462215643,
+        "jd_tdb": 2475521.8417085,
+        "om_deg": 295.6779615451546
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-166",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.106491387928905,
+        "jd_tdb": 2475890.7462312,
+        "om_deg": 276.0720976850714
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-167",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.050527388463295,
+        "jd_tdb": 2476259.6507538,
+        "om_deg": 255.9276348909177
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-168",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.070196345482715,
+        "jd_tdb": 2476628.5552764,
+        "om_deg": 234.8721560480357
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-169",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.152506315376298,
+        "jd_tdb": 2476997.459799,
+        "om_deg": 215.0131811421695
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-170",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.246318252578736,
+        "jd_tdb": 2477366.3643216,
+        "om_deg": 195.7671448810731
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-171",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.298386749300086,
+        "jd_tdb": 2477735.2688442,
+        "om_deg": 176.9846526962097
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-172",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.2883470057821,
+        "jd_tdb": 2478104.1733668,
+        "om_deg": 158.6051874341103
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-173",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.177514987651948,
+        "jd_tdb": 2478473.0778894,
+        "om_deg": 139.6340875775594
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-174",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.084486180776361,
+        "jd_tdb": 2478841.9824121,
+        "om_deg": 119.7894797654824
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-175",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.050551859150688,
+        "jd_tdb": 2479210.8869347,
+        "om_deg": 99.24218558722043
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-176",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.062342164549429,
+        "jd_tdb": 2479579.7914573,
+        "om_deg": 78.52243545620156
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-177",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.156858321869862,
+        "jd_tdb": 2479948.6959799,
+        "om_deg": 58.63193930028029
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-178",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.26048540475193,
+        "jd_tdb": 2480317.6005025,
+        "om_deg": 39.51048959239589
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-179",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.27421337330028,
+        "jd_tdb": 2480686.5050251,
+        "om_deg": 21.05100806042671
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-180",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.230278267041872,
+        "jd_tdb": 2481055.4095477,
+        "om_deg": 2.289107103516581
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-181",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.129355623460476,
+        "jd_tdb": 2481424.3140704,
+        "om_deg": 343.155329775922
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-182",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.043075003993892,
+        "jd_tdb": 2481793.218593,
+        "om_deg": 323.1062321670788
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-183",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.011346296007828,
+        "jd_tdb": 2482162.1231156,
+        "om_deg": 302.0430434991725
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-184",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.078252708383713,
+        "jd_tdb": 2482531.0276382,
+        "om_deg": 281.6615924140182
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-185",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.182483947693303,
+        "jd_tdb": 2482899.9321608,
+        "om_deg": 261.9239493184182
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-186",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.279109382209383,
+        "jd_tdb": 2483268.8366834,
+        "om_deg": 242.8943778238373
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-187",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.307340443415955,
+        "jd_tdb": 2483637.741206,
+        "om_deg": 224.7146991668166
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-188",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.223276218160655,
+        "jd_tdb": 2484006.6457286,
+        "om_deg": 206.1858236982805
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-189",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.119884562132006,
+        "jd_tdb": 2484375.5502513,
+        "om_deg": 186.7598210320405
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-190",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.045502908804995,
+        "jd_tdb": 2484744.4547739,
+        "om_deg": 166.5104560340299
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-191",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.010735667735867,
+        "jd_tdb": 2485113.3592965,
+        "om_deg": 145.697868829358
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-192",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.102935803043784,
+        "jd_tdb": 2485482.2638191,
+        "om_deg": 125.2685149337824
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-193",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.213542834020582,
+        "jd_tdb": 2485851.1683417,
+        "om_deg": 105.7841540207504
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-194",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.273921267595598,
+        "jd_tdb": 2486220.0728643,
+        "om_deg": 87.15583951501677
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-195",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.276325499273258,
+        "jd_tdb": 2486588.9773869,
+        "om_deg": 68.71028656480563
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-196",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.190314816573129,
+        "jd_tdb": 2486957.8819095,
+        "om_deg": 50.20425259936803
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-197",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.067619945806283,
+        "jd_tdb": 2487326.7864322,
+        "om_deg": 30.53872612378716
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-198",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 4.98387297509844,
+        "jd_tdb": 2487695.6909548,
+        "om_deg": 9.825169703908973
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-199",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.001804082750803,
+        "jd_tdb": 2488064.5954774,
+        "om_deg": 349.0727701012137
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STRATIFIED-200",
+      "kind": "stratified",
+      "reference": {
+        "inclination_deg": 5.091331278939925,
+        "jd_tdb": 2488433.5,
+        "om_deg": 328.6045711962372
+      },
+      "source_raw_file": "raw/lunar-elements-stratified-04.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-201",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.101422759103811,
+        "jd_tdb": 2415057.1781179,
+        "om_deg": 259.9805144310326
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-202",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.127493839214917,
+        "jd_tdb": 2418244.0420145,
+        "om_deg": 88.16460717577046
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-203",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.249239293077527,
+        "jd_tdb": 2421436.7739419,
+        "om_deg": 281.7518352261559
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-204",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.049789792474813,
+        "jd_tdb": 2424624.7132825,
+        "om_deg": 111.056476246664
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-205",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.282745562463741,
+        "jd_tdb": 2427808.873507,
+        "om_deg": 302.0884666684925
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-206",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.101878846483227,
+        "jd_tdb": 2431004.3339551,
+        "om_deg": 134.8293781798087
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-207",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.163409664421241,
+        "jd_tdb": 2434190.1921899,
+        "om_deg": 323.0521416467298
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-208",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.241245117249737,
+        "jd_tdb": 2437382.6096954,
+        "om_deg": 156.434075352239
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-209",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.043042414670293,
+        "jd_tdb": 2440570.9577813,
+        "om_deg": 346.2192931960386
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-210",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.265748799426525,
+        "jd_tdb": 2443755.5403956,
+        "om_deg": 177.0163312563613
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-211",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.081002847763056,
+        "jd_tdb": 2446951.2814454,
+        "om_deg": 9.346379304476402
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-212",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.154605427415723,
+        "jd_tdb": 2450135.8875069,
+        "om_deg": 197.988128341568
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-213",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.237189464016029,
+        "jd_tdb": 2453328.7405664,
+        "om_deg": 31.8409769211415
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-214",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.048525727147761,
+        "jd_tdb": 2456518.1803742,
+        "om_deg": 221.0166230749533
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-215",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.2757794096074,
+        "jd_tdb": 2459701.3316881,
+        "om_deg": 52.18555951391067
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-216",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.096959755841695,
+        "jd_tdb": 2462896.8167372,
+        "om_deg": 244.4972773698964
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-217",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.157836025849474,
+        "jd_tdb": 2466082.6967013,
+        "om_deg": 73.32386568615422
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-218",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.229751223909018,
+        "jd_tdb": 2469276.2692228,
+        "om_deg": 266.50228051337
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-219",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.068686759171603,
+        "jd_tdb": 2472464.3323016,
+        "om_deg": 95.56422512299652
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-220",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.281541109220971,
+        "jd_tdb": 2475647.6412926,
+        "om_deg": 286.9827870046777
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-221",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.086787383126564,
+        "jd_tdb": 2478843.2452362,
+        "om_deg": 119.7693301484282
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-222",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.164655798846795,
+        "jd_tdb": 2482029.5461375,
+        "om_deg": 307.7475295442399
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-223",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.215395258231566,
+        "jd_tdb": 2485222.8325251,
+        "om_deg": 141.5933341154566
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    },
+    {
+      "id": "ARIA-LN-STATION-224",
+      "kind": "station",
+      "reference": {
+        "inclination_deg": 5.034681065164882,
+        "jd_tdb": 2488409.888999,
+        "om_deg": 330.8959983576217
+      },
+      "source_raw_file": "raw/lunar-elements-station-01.txt"
+    }
+  ],
+  "engine_nomination_kernel_sha256": "54d97562a5b094d298b1b8eafa5a2e17e3e010ce85e1a366d07f003ad159323c",
+  "epoch_policy": {
+    "station": "24 Aria-nominated true-node rate sign changes; dates only",
+    "stratified": "200 evenly spaced TDB epochs 2415021.5..2488433.5"
+  },
+  "epochs_sha256": "2e2b0b63d6ad71d151bd4cc24ef5f4821dfb73130cc2f3122bd02a69c4f48415",
+  "numpy_version": "2.5.3",
+  "reference_plane": "Horizons ecliptic of J2000.0: ICRF X-axis, IAU76 obliquity 84381.448 arcsec",
+  "schema": "aria-lunar-node-reference-v1",
+  "sources": [
+    {
+      "api_signature": {
+        "source": "NASA/JPL Horizons API",
+        "version": "1.2"
+      },
+      "file": "raw/lunar-elements-stratified-01.txt",
+      "query": {
+        "CENTER": "'500@399'",
+        "COMMAND": "'301'",
+        "CSV_FORMAT": "YES",
+        "EPHEM_TYPE": "ELEMENTS",
+        "MAKE_EPHEM": "YES",
+        "OBJ_DATA": "NO",
+        "OUT_UNITS": "KM-S",
+        "REF_PLANE": "ECLIPTIC",
+        "REF_SYSTEM": "ICRF",
+        "TIME_TYPE": "TDB",
+        "TLIST": "'2415021.5000000' '2415390.4045226' '2415759.3090452' '2416128.2135678' '2416497.1180905' '2416866.0226131' '2417234.9271357' '2417603.8316583' '2417972.7361809' '2418341.6407035' '2418710.5452261' '2419079.4497487' '2419448.3542714' '2419817.2587940' '2420186.1633166' '2420555.0678392' '2420923.9723618' '2421292.8768844' '2421661.7814070' '2422030.6859296' '2422399.5904523' '2422768.4949749' '2423137.3994975' '2423506.3040201' '2423875.2085427' '2424244.1130653' '2424613.0175879' '2424981.9221106' '2425350.8266332' '2425719.7311558' '2426088.6356784' '2426457.5402010' '2426826.4447236' '2427195.3492462' '2427564.2537688' '2427933.1582915' '2428302.0628141' '2428670.9673367' '2429039.8718593' '2429408.7763819' '2429777.6809045' '2430146.5854271' '2430515.4899497' '2430884.3944724' '2431253.2989950' '2431622.2035176' '2431991.1080402' '2432360.0125628' '2432728.9170854' '2433097.8216080'",
+        "TLIST_TYPE": "JD",
+        "format": "json"
+      },
+      "sha256": "d977deeed0012f64730e6c17c5347f61b9bdc3e46577e6934805fc2a1373f30f",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&OBJ_DATA=NO&MAKE_EPHEM=YES&EPHEM_TYPE=ELEMENTS&CENTER=%27500%40399%27&REF_PLANE=ECLIPTIC&REF_SYSTEM=ICRF&TIME_TYPE=TDB&TLIST_TYPE=JD&TLIST=%272415021.5000000%27+%272415390.4045226%27+%272415759.3090452%27+%272416128.2135678%27+%272416497.1180905%27+%272416866.0226131%27+%272417234.9271357%27+%272417603.8316583%27+%272417972.7361809%27+%272418341.6407035%27+%272418710.5452261%27+%272419079.4497487%27+%272419448.3542714%27+%272419817.2587940%27+%272420186.1633166%27+%272420555.0678392%27+%272420923.9723618%27+%272421292.8768844%27+%272421661.7814070%27+%272422030.6859296%27+%272422399.5904523%27+%272422768.4949749%27+%272423137.3994975%27+%272423506.3040201%27+%272423875.2085427%27+%272424244.1130653%27+%272424613.0175879%27+%272424981.9221106%27+%272425350.8266332%27+%272425719.7311558%27+%272426088.6356784%27+%272426457.5402010%27+%272426826.4447236%27+%272427195.3492462%27+%272427564.2537688%27+%272427933.1582915%27+%272428302.0628141%27+%272428670.9673367%27+%272429039.8718593%27+%272429408.7763819%27+%272429777.6809045%27+%272430146.5854271%27+%272430515.4899497%27+%272430884.3944724%27+%272431253.2989950%27+%272431622.2035176%27+%272431991.1080402%27+%272432360.0125628%27+%272432728.9170854%27+%272433097.8216080%27&CSV_FORMAT=YES&OUT_UNITS=KM-S"
+    },
+    {
+      "api_signature": {
+        "source": "NASA/JPL Horizons API",
+        "version": "1.2"
+      },
+      "file": "raw/lunar-elements-stratified-02.txt",
+      "query": {
+        "CENTER": "'500@399'",
+        "COMMAND": "'301'",
+        "CSV_FORMAT": "YES",
+        "EPHEM_TYPE": "ELEMENTS",
+        "MAKE_EPHEM": "YES",
+        "OBJ_DATA": "NO",
+        "OUT_UNITS": "KM-S",
+        "REF_PLANE": "ECLIPTIC",
+        "REF_SYSTEM": "ICRF",
+        "TIME_TYPE": "TDB",
+        "TLIST": "'2433466.7261307' '2433835.6306533' '2434204.5351759' '2434573.4396985' '2434942.3442211' '2435311.2487437' '2435680.1532663' '2436049.0577889' '2436417.9623116' '2436786.8668342' '2437155.7713568' '2437524.6758794' '2437893.5804020' '2438262.4849246' '2438631.3894472' '2439000.2939698' '2439369.1984925' '2439738.1030151' '2440107.0075377' '2440475.9120603' '2440844.8165829' '2441213.7211055' '2441582.6256281' '2441951.5301508' '2442320.4346734' '2442689.3391960' '2443058.2437186' '2443427.1482412' '2443796.0527638' '2444164.9572864' '2444533.8618090' '2444902.7663317' '2445271.6708543' '2445640.5753769' '2446009.4798995' '2446378.3844221' '2446747.2889447' '2447116.1934673' '2447485.0979899' '2447854.0025126' '2448222.9070352' '2448591.8115578' '2448960.7160804' '2449329.6206030' '2449698.5251256' '2450067.4296482' '2450436.3341709' '2450805.2386935' '2451174.1432161' '2451543.0477387'",
+        "TLIST_TYPE": "JD",
+        "format": "json"
+      },
+      "sha256": "e5f6ac1a03ce7a19ae59d7ab67ef5efb177f8c8386fc9b4f6937004e8c97ea69",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&OBJ_DATA=NO&MAKE_EPHEM=YES&EPHEM_TYPE=ELEMENTS&CENTER=%27500%40399%27&REF_PLANE=ECLIPTIC&REF_SYSTEM=ICRF&TIME_TYPE=TDB&TLIST_TYPE=JD&TLIST=%272433466.7261307%27+%272433835.6306533%27+%272434204.5351759%27+%272434573.4396985%27+%272434942.3442211%27+%272435311.2487437%27+%272435680.1532663%27+%272436049.0577889%27+%272436417.9623116%27+%272436786.8668342%27+%272437155.7713568%27+%272437524.6758794%27+%272437893.5804020%27+%272438262.4849246%27+%272438631.3894472%27+%272439000.2939698%27+%272439369.1984925%27+%272439738.1030151%27+%272440107.0075377%27+%272440475.9120603%27+%272440844.8165829%27+%272441213.7211055%27+%272441582.6256281%27+%272441951.5301508%27+%272442320.4346734%27+%272442689.3391960%27+%272443058.2437186%27+%272443427.1482412%27+%272443796.0527638%27+%272444164.9572864%27+%272444533.8618090%27+%272444902.7663317%27+%272445271.6708543%27+%272445640.5753769%27+%272446009.4798995%27+%272446378.3844221%27+%272446747.2889447%27+%272447116.1934673%27+%272447485.0979899%27+%272447854.0025126%27+%272448222.9070352%27+%272448591.8115578%27+%272448960.7160804%27+%272449329.6206030%27+%272449698.5251256%27+%272450067.4296482%27+%272450436.3341709%27+%272450805.2386935%27+%272451174.1432161%27+%272451543.0477387%27&CSV_FORMAT=YES&OUT_UNITS=KM-S"
+    },
+    {
+      "api_signature": {
+        "source": "NASA/JPL Horizons API",
+        "version": "1.2"
+      },
+      "file": "raw/lunar-elements-stratified-03.txt",
+      "query": {
+        "CENTER": "'500@399'",
+        "COMMAND": "'301'",
+        "CSV_FORMAT": "YES",
+        "EPHEM_TYPE": "ELEMENTS",
+        "MAKE_EPHEM": "YES",
+        "OBJ_DATA": "NO",
+        "OUT_UNITS": "KM-S",
+        "REF_PLANE": "ECLIPTIC",
+        "REF_SYSTEM": "ICRF",
+        "TIME_TYPE": "TDB",
+        "TLIST": "'2451911.9522613' '2452280.8567839' '2452649.7613065' '2453018.6658291' '2453387.5703518' '2453756.4748744' '2454125.3793970' '2454494.2839196' '2454863.1884422' '2455232.0929648' '2455600.9974874' '2455969.9020101' '2456338.8065327' '2456707.7110553' '2457076.6155779' '2457445.5201005' '2457814.4246231' '2458183.3291457' '2458552.2336683' '2458921.1381910' '2459290.0427136' '2459658.9472362' '2460027.8517588' '2460396.7562814' '2460765.6608040' '2461134.5653266' '2461503.4698492' '2461872.3743719' '2462241.2788945' '2462610.1834171' '2462979.0879397' '2463347.9924623' '2463716.8969849' '2464085.8015075' '2464454.7060302' '2464823.6105528' '2465192.5150754' '2465561.4195980' '2465930.3241206' '2466299.2286432' '2466668.1331658' '2467037.0376884' '2467405.9422111' '2467774.8467337' '2468143.7512563' '2468512.6557789' '2468881.5603015' '2469250.4648241' '2469619.3693467' '2469988.2738693'",
+        "TLIST_TYPE": "JD",
+        "format": "json"
+      },
+      "sha256": "63aab20f7a3bca57ac596354c106b4b961da2060e16befa70b40fa59691b8a59",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&OBJ_DATA=NO&MAKE_EPHEM=YES&EPHEM_TYPE=ELEMENTS&CENTER=%27500%40399%27&REF_PLANE=ECLIPTIC&REF_SYSTEM=ICRF&TIME_TYPE=TDB&TLIST_TYPE=JD&TLIST=%272451911.9522613%27+%272452280.8567839%27+%272452649.7613065%27+%272453018.6658291%27+%272453387.5703518%27+%272453756.4748744%27+%272454125.3793970%27+%272454494.2839196%27+%272454863.1884422%27+%272455232.0929648%27+%272455600.9974874%27+%272455969.9020101%27+%272456338.8065327%27+%272456707.7110553%27+%272457076.6155779%27+%272457445.5201005%27+%272457814.4246231%27+%272458183.3291457%27+%272458552.2336683%27+%272458921.1381910%27+%272459290.0427136%27+%272459658.9472362%27+%272460027.8517588%27+%272460396.7562814%27+%272460765.6608040%27+%272461134.5653266%27+%272461503.4698492%27+%272461872.3743719%27+%272462241.2788945%27+%272462610.1834171%27+%272462979.0879397%27+%272463347.9924623%27+%272463716.8969849%27+%272464085.8015075%27+%272464454.7060302%27+%272464823.6105528%27+%272465192.5150754%27+%272465561.4195980%27+%272465930.3241206%27+%272466299.2286432%27+%272466668.1331658%27+%272467037.0376884%27+%272467405.9422111%27+%272467774.8467337%27+%272468143.7512563%27+%272468512.6557789%27+%272468881.5603015%27+%272469250.4648241%27+%272469619.3693467%27+%272469988.2738693%27&CSV_FORMAT=YES&OUT_UNITS=KM-S"
+    },
+    {
+      "api_signature": {
+        "source": "NASA/JPL Horizons API",
+        "version": "1.2"
+      },
+      "file": "raw/lunar-elements-stratified-04.txt",
+      "query": {
+        "CENTER": "'500@399'",
+        "COMMAND": "'301'",
+        "CSV_FORMAT": "YES",
+        "EPHEM_TYPE": "ELEMENTS",
+        "MAKE_EPHEM": "YES",
+        "OBJ_DATA": "NO",
+        "OUT_UNITS": "KM-S",
+        "REF_PLANE": "ECLIPTIC",
+        "REF_SYSTEM": "ICRF",
+        "TIME_TYPE": "TDB",
+        "TLIST": "'2470357.1783920' '2470726.0829146' '2471094.9874372' '2471463.8919598' '2471832.7964824' '2472201.7010050' '2472570.6055276' '2472939.5100503' '2473308.4145729' '2473677.3190955' '2474046.2236181' '2474415.1281407' '2474784.0326633' '2475152.9371859' '2475521.8417085' '2475890.7462312' '2476259.6507538' '2476628.5552764' '2476997.4597990' '2477366.3643216' '2477735.2688442' '2478104.1733668' '2478473.0778894' '2478841.9824121' '2479210.8869347' '2479579.7914573' '2479948.6959799' '2480317.6005025' '2480686.5050251' '2481055.4095477' '2481424.3140704' '2481793.2185930' '2482162.1231156' '2482531.0276382' '2482899.9321608' '2483268.8366834' '2483637.7412060' '2484006.6457286' '2484375.5502513' '2484744.4547739' '2485113.3592965' '2485482.2638191' '2485851.1683417' '2486220.0728643' '2486588.9773869' '2486957.8819095' '2487326.7864322' '2487695.6909548' '2488064.5954774' '2488433.5000000'",
+        "TLIST_TYPE": "JD",
+        "format": "json"
+      },
+      "sha256": "63a9d7a7b5dcbee95e64cf13f6a1e1df06bfef9596f344965b76f8d3315246d0",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&OBJ_DATA=NO&MAKE_EPHEM=YES&EPHEM_TYPE=ELEMENTS&CENTER=%27500%40399%27&REF_PLANE=ECLIPTIC&REF_SYSTEM=ICRF&TIME_TYPE=TDB&TLIST_TYPE=JD&TLIST=%272470357.1783920%27+%272470726.0829146%27+%272471094.9874372%27+%272471463.8919598%27+%272471832.7964824%27+%272472201.7010050%27+%272472570.6055276%27+%272472939.5100503%27+%272473308.4145729%27+%272473677.3190955%27+%272474046.2236181%27+%272474415.1281407%27+%272474784.0326633%27+%272475152.9371859%27+%272475521.8417085%27+%272475890.7462312%27+%272476259.6507538%27+%272476628.5552764%27+%272476997.4597990%27+%272477366.3643216%27+%272477735.2688442%27+%272478104.1733668%27+%272478473.0778894%27+%272478841.9824121%27+%272479210.8869347%27+%272479579.7914573%27+%272479948.6959799%27+%272480317.6005025%27+%272480686.5050251%27+%272481055.4095477%27+%272481424.3140704%27+%272481793.2185930%27+%272482162.1231156%27+%272482531.0276382%27+%272482899.9321608%27+%272483268.8366834%27+%272483637.7412060%27+%272484006.6457286%27+%272484375.5502513%27+%272484744.4547739%27+%272485113.3592965%27+%272485482.2638191%27+%272485851.1683417%27+%272486220.0728643%27+%272486588.9773869%27+%272486957.8819095%27+%272487326.7864322%27+%272487695.6909548%27+%272488064.5954774%27+%272488433.5000000%27&CSV_FORMAT=YES&OUT_UNITS=KM-S"
+    },
+    {
+      "api_signature": {
+        "source": "NASA/JPL Horizons API",
+        "version": "1.2"
+      },
+      "file": "raw/lunar-elements-station-01.txt",
+      "query": {
+        "CENTER": "'500@399'",
+        "COMMAND": "'301'",
+        "CSV_FORMAT": "YES",
+        "EPHEM_TYPE": "ELEMENTS",
+        "MAKE_EPHEM": "YES",
+        "OBJ_DATA": "NO",
+        "OUT_UNITS": "KM-S",
+        "REF_PLANE": "ECLIPTIC",
+        "REF_SYSTEM": "ICRF",
+        "TIME_TYPE": "TDB",
+        "TLIST": "'2415057.1781179' '2418244.0420145' '2421436.7739419' '2424624.7132825' '2427808.8735070' '2431004.3339551' '2434190.1921899' '2437382.6096954' '2440570.9577813' '2443755.5403956' '2446951.2814454' '2450135.8875069' '2453328.7405664' '2456518.1803742' '2459701.3316881' '2462896.8167372' '2466082.6967013' '2469276.2692228' '2472464.3323016' '2475647.6412926' '2478843.2452362' '2482029.5461375' '2485222.8325251' '2488409.8889990'",
+        "TLIST_TYPE": "JD",
+        "format": "json"
+      },
+      "sha256": "107f1e5863e96fa18ee42b48d5e4aace114b833513d6a16f3b987faeafc02044",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&OBJ_DATA=NO&MAKE_EPHEM=YES&EPHEM_TYPE=ELEMENTS&CENTER=%27500%40399%27&REF_PLANE=ECLIPTIC&REF_SYSTEM=ICRF&TIME_TYPE=TDB&TLIST_TYPE=JD&TLIST=%272415057.1781179%27+%272418244.0420145%27+%272421436.7739419%27+%272424624.7132825%27+%272427808.8735070%27+%272431004.3339551%27+%272434190.1921899%27+%272437382.6096954%27+%272440570.9577813%27+%272443755.5403956%27+%272446951.2814454%27+%272450135.8875069%27+%272453328.7405664%27+%272456518.1803742%27+%272459701.3316881%27+%272462896.8167372%27+%272466082.6967013%27+%272469276.2692228%27+%272472464.3323016%27+%272475647.6412926%27+%272478843.2452362%27+%272482029.5461375%27+%272485222.8325251%27+%272488409.8889990%27&CSV_FORMAT=YES&OUT_UNITS=KM-S"
+    }
+  ],
+  "target": "Moon (301) about Earth (399), geometric osculating elements"
+}

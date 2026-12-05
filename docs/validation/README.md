@@ -68,3 +68,20 @@ status belongs in roadmap progress; this is not commercial-release certification
 [Measured independent report](managed-eop-012.json) and [source/operations policy](../managed-eop.md). All 20,052 original Bulletin A records agree exactly with the independent Skyfield parser. At 82 observed off-grid instants and 246 observer cases, DUT1/polar interpolation, matched-convention ASC/MC and observer-state diagnostics pass. The maximum sampled observer-position difference is about 0.260 mm; observer velocity differs by up to 1.276 mm/s, retaining the reference's small derivative-model differences. These are finite same-source implementation comparisons, not physical uncertainty or commercial acceptance limits. V1 ASC/MC geometry retains GST/geodetic coordinates without polar-motion correction; managed polar motion applies to topocentric observer states.
 
 Hermetic tests use unchanged original IERS excerpts with explicit source hashes; fixture-only manifest overrides cannot enable an unpinned production source. The local complete suite passed 203 tests with 3 optional-source skips; 178 non-kernel tests passed. Existing no-EOP DE442s numerical qualification, supplementary oppositions, packaging and actual CI outcomes are recorded in roadmap progress. A full-source CI job preserves the exact original EOP table as an artefact and rechecks the independent report; routine source installation still verifies the immutable pin and fails on a changed live file.
+
+## RM-002/002 — lunar nodes and mean Lilith
+
+[Measured report](lunar-points-002.json) from `tools/datasets/qualify_points.py`, with DE442s SHA-256 `54d97562…323c`, 3,000 TT epochs over 1900–2100 (2,000 grid and 1,000 seeded random) and 224 frozen JPL Horizons cases (24 at Aria-nominated true-node stations). All eight pilot-grade gates passed:
+
+| Check | Measured maximum | Gate |
+| --- | ---: | ---: |
+| Mean node / mean apogee versus IERS 2010 eq. 5.43 text | 3.07e-10° | 1e-9° |
+| Mean-point rate versus analytic polynomial derivative | 9.9e-8 °/day | 1e-6 °/day |
+| South node versus north + 180° (longitude and rate) | 5.7e-14° | 1e-12° |
+| Scalar versus batch | 0 | 1e-12° |
+| True node versus independent jplephem implementation | 2.0e-11° | 1e-9° |
+| True-node rate versus independent central difference | 4.0e-7 °/day | 1e-4 °/day |
+| Mean-point rate versus central difference (other frames) | 9.4e-8 °/day | 1e-6 °/day |
+| True node versus Horizons osculating Ω (Horizons' J2000 ecliptic) | 0.00026″ | 1″ |
+
+Not gated: Meeus (a different lunar theory) differs by up to 0.13″ for the mean node and 0.36″ for the mean apogee. Engine `ecliptic_j2000` values differ from Horizons by up to 0.47″ unconverted, which is the IAU 2006 versus IAU76 ecliptic convention, not a numerical defect. Horizons uses DE441. These are sample comparisons, not a continuous error bound or absolute physical accuracy; release-grade qualification of the points belongs to RM-002-P9.
