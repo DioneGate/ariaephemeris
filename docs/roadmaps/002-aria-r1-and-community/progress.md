@@ -62,6 +62,7 @@ RM-002-P1.
 | 2026-11-30 | RM-002 decisions; RM-002/001 | Owner accepted all remaining suggestions: E02, E04, E06–E08 and E11–E20 resolved. All 20 decisions are now resolved. Generated story [RM-002/001](prompts/001-reproducible-green-baseline.md) (Ready, not started). | Documentation only | None |
 | 2026-12-01 | RM-002/001 | Baseline replay delivered on `docs/rm-002-001-green-baseline` as [PR #21](https://github.com/DioneGate/ariaephemeris/pull/21); owner merged it into `main` at `efad436`. See the baseline section below. | Release-grade baseline passed: 237 tests (3 optional centre skips), seven qualification gates, opposition check, build and package smoke | None |
 | 2026-12-01 | RM-002/001 → Done; RM-002/002 | Recorded the verified merge (RM-002/001 **Done**). Generated story [RM-002/002 lunar nodes and mean Lilith](prompts/002-lunar-nodes-and-mean-lilith.md) (Ready, not started). RM-002-P1 stays In progress: the application call inventory and the workflow consolidation remain. | Documentation only | None |
+| 2026-12-14 | Backlog (competitive gap analysis) | Owner approved: P3 widened to eight house systems (E21), a browser runtime deferred with a revisit trigger (E22), and a no-birth-data-storage criterion added to P6 (E23). Long-range coverage and further house systems added to the post-1.0 backlog. | Documentation only | None |
 
 A roadmap-registration entry is planning administration, not increment delivery.
 
