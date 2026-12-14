@@ -193,3 +193,51 @@ including the real-kernel qualification.
 RM-002/002 is Done. RM-002-P2 remains In progress until RM-002/004 (angle rates, DSC/IC, Vertex,
 sect, Part of Fortune) is delivered. RM-002-P2 remains Planned;
 RM-002/003 (angles, Vertex, sect, Fortune) has not been generated.
+
+## RM-002/004 chart angles, Vertex, sect and Part of Fortune — 14 December 2026
+
+Implemented by Claude at the owner's request. Implementation commit `69574fb` on
+`claude/youthful-fermat-k1vlpy`, on top of `main` at `4f7d059` plus the PR #25 story commit.
+Python 3.12.3, `requirements/development.lock` SHA-256 `4e36222076a8…7c491b98`, DE442s SHA-256
+`54d97562…323c`, pinned EOP snapshot SHA-256 `9f01acb5…7fb0` (restored from CI artefact).
+
+**Delivered:**
+- **Chart points:** `asc`, `mc`, `dsc`, `ic`, `vertex`, `antivertex`, `part_of_fortune` and
+  `part_of_fortune_day`, through `chart()`, the CLI and the extended v2 chart schemas.
+- **Sect** recorded in the chart metadata.
+- **New code:** `astrology.vertex` and `astrology.solar_altitude`.
+- **Tools and tests:** `tools/datasets/qualify_chart_points.py`, 11 unit tests and 12
+  integration tests.
+
+All commands below ran on commit `69574fb`:
+
+| Command | Result |
+| --- | --- |
+| `ruff check .`, `ruff format --check .`, `mypy`, `python tools/audit.py` | Passed |
+| `pytest -q -m 'not kernel'` | 198 passed |
+| `ARIA_KERNEL=… ARIA_CIVIL_EOP=… pytest -q -rs` | 282 passed, 3 optional physical-centre skips |
+| `tools/datasets/qualify.py` | Passed, all seven gates (9 min 52 s); report SHA-256 `93eddffa075f17dd9b7b60d557f62df2ee3ebb8e1598f8bf8d9fc4db5e4972fc` |
+| `tools/datasets/qualify_oppositions.py` | Passed; report `068a3a6f…` (unchanged from the baseline) |
+| `tools/datasets/qualify_points.py` | Passed; report `55a0ac10…` (unchanged from RM-002/002) |
+| `tools/datasets/qualify_chart_points.py` | Passed, all seven chart-point gates; report `3563c709…`, committed as [`docs/validation/chart-points-004.json`](../../validation/chart-points-004.json) |
+| `python -m build`, `tools/package_smoke.py` | Passed |
+
+Chart-point gates (measured maximum against limit):
+- ASC and MC against the textbook closed forms: 2.3e-13° / 1e-9°.
+- Vertex against the co-latitude identity: 1.4e-13° / 1e-9°.
+- Angle rates against an independent 0.0864 s central difference: 5.7e-5 / 1e-3 °/day.
+- Antipodes: 5.7e-14° / 1e-12°.
+- Fortune against its formula: 1.1e-13° / 1e-12°.
+- Sun altitude against Skyfield: 0.0025° / 0.01°.
+- Sect mismatches outside ±0.01°: 0.
+
+**Findings during implementation:**
+- The first reference used the textbook Ascendant formula without its sign, and so returned
+  the Descendant. That formula also selects the setting point beyond the polar circles. The
+  reference now selects the rising point explicitly; this was a reference correction, not an
+  engine change.
+- The engine's first angle-rate step (0.001 day) failed the rate gate by 0.0017 °/day at −66°
+  latitude, where the Ascendant exceeded 12,500 °/day. The step was refined to 0.00001 day;
+  the gate was not relaxed.
+
+RM-002/004 is In progress until its PR is opened.
