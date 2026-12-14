@@ -33,6 +33,18 @@ POINT_DEFINITIONS = {
     "south_node_true": "south-node-true-v1",
     "black_moon_lilith_mean": "mean-apogee-iers2003-v1",
 }
+# Observer-dependent chart points (RM-002/004): available only through Ephemeris.chart().
+CHART_POINT_DEFINITIONS = {
+    "asc": "angle-horizon-ecliptic-v1",
+    "mc": "angle-horizon-ecliptic-v1",
+    "dsc": "angle-horizon-ecliptic-v1",
+    "ic": "angle-horizon-ecliptic-v1",
+    "vertex": "vertex-prime-vertical-west-v1",
+    "antivertex": "antivertex-v1",
+    "part_of_fortune": "fortune-sect-v1",
+    "part_of_fortune_day": "fortune-day-formula-v1",
+}
+SECT_DEFINITION = "sect-solar-altitude-v1"
 ECLIPTIC_FRAMES = ("ecliptic_j2000", "mean_ecliptic_of_date", "true_ecliptic_of_date")
 # Five-point central difference over +/-2h days, the same stencil as the body pipeline.
 RATE_STEP_DAYS = 0.001

@@ -32,6 +32,43 @@ Five calculated points are returned through the optional `points` request field:
 
 **Independent references.** `tools/datasets/qualify_points.py` compares the engine with a second implementation of the IERS 2010 polynomials written from the published text, and with a true-node implementation that reads the SPK through jplephem without the engine's kernel class. It also compares with 224 frozen JPL Horizons osculating-element cases (`data/fixtures/horizons/lunar-nodes/`, acquired by `tools/datasets/acquire_lunar_node_fixtures.py`) in Horizons' own J2000 ecliptic (ICRF X-axis, IAU76 obliquity 84381.448″). This convention differs from the engine's IAU 2006 `ecliptic_j2000`; at the Moon's inclination of about 5°, the difference reaches about 0.47″ in the node and is reported as a convention diagnostic, not a defect. Meeus (*Astronomical Algorithms*, 2nd ed., chapters 47 and 50) mean-node and mean-perigee polynomials come from a different lunar theory; their differences are reported, never gated.
 
+## Chart points (RM-002/004)
+
+Eight observer-dependent points are returned by `chart()` when requested in `points`. They are
+defined only in `true_ecliptic_of_date`, with `point_origin: "observer"`.
+
+**Angles (`angle-horizon-ecliptic-v1`).** `asc`, `mc`, `dsc` and `ic` are the existing chart
+geometry above, now with signed rates. They agree with the textbook closed forms
+ASC = atan2(cos θ, −(sin ε tan φ + cos ε sin θ)) (rising point selected explicitly) and
+MC = atan2(sin θ, cos θ cos ε) to about 2e−13°.
+
+**Vertex (`vertex-prime-vertical-west-v1`) and Antivertex.** In true equatorial axes the prime
+vertical's pole is the north point n = (−sinφ cosθ, −sinφ sinθ, cosφ), and the ecliptic pole is
+k = (0, −sinε, cosε). d = n × k is the intersection line; the Vertex is the western branch
+(d·e < 0 for the east point e = (−sinθ, cosθ, 0)), rotated to ecliptic longitude. It is
+undefined at the poles, when the prime vertical coincides with the ecliptic, or when the
+ecliptic passes through the zenith (`HOUSE_UNDEFINED`). It is verified against the independent
+identity Vertex = ASC(same-sign co-latitude, θ + 180°) to about 1e−13°. The Antivertex is the
+exact antipode.
+
+**Sect (`sect-solar-altitude-v1`).** h = asin(sinφ sinδ + cosφ cosδ cos(θ − α)), from the
+chart's Sun right ascension and declination (true equator of date, in the request's apparent or
+geometric mode). There is no refraction, parallax or semidiameter. Day if h > 0. Compared with
+Skyfield's airless topocentric solar altitude, h differs by at most 0.0025°, consistent with
+solar parallax.
+
+**Part of Fortune (`fortune-sect-v1`, `fortune-day-formula-v1`).** Day: ASC + Moon − Sun; night:
+ASC + Sun − Moon. The `part_of_fortune_day` variant always uses the day formula. The Sun and
+Moon come from the chart's own positions; they are computed internally if they were not
+requested. The rate is the same linear combination of rates within the current sect. Fortune
+jumps where the sect changes, and its rate is not defined there.
+
+**Rates.** A five-point centred difference with h = 0.00001 day (0.864 s), shifting UT1 with TT.
+The angles move about 1,000 times faster than planets; near the polar circles the Ascendant can
+exceed 10,000 °/day. There, the planet pipeline's 0.001-day step had a truncation error of
+0.0017 °/day, which the finer step reduces to about 1e−7 °/day. Measured agreement with an
+independent 0.0864 s central difference is within 6e−5 °/day.
+
 ## Event search
 
 Sample at no more than min(request step,0.25)/4 days. Locate relative-longitude rate sign changes with bounded bisection and subdivide longitude brackets at those extrema. Unwrap each local phase continuously; enumerate 30° ingress targets or both branches of aspect angle; refine each crossing by bisection. Add exact/near-tolerance endpoints and recognised grazing aspect extrema; deduplicate. Report residual, iterations, bracket width and slope conditioning. Bisection is bounded by machine resolution and configured iteration limits.

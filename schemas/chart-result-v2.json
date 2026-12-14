@@ -114,16 +114,29 @@
                   "south_node_mean",
                   "north_node_true",
                   "south_node_true",
-                  "black_moon_lilith_mean"
+                  "black_moon_lilith_mean",
+                  "asc",
+                  "mc",
+                  "dsc",
+                  "ic",
+                  "vertex",
+                  "antivertex",
+                  "part_of_fortune",
+                  "part_of_fortune_day"
                 ]
               },
               "definition": {
                 "enum": [
+                  "angle-horizon-ecliptic-v1",
+                  "antivertex-v1",
+                  "fortune-day-formula-v1",
+                  "fortune-sect-v1",
                   "mean-apogee-iers2003-v1",
                   "mean-node-iers2003-v1",
                   "south-node-mean-v1",
                   "south-node-true-v1",
-                  "true-node-osculating-geocentric-v1"
+                  "true-node-osculating-geocentric-v1",
+                  "vertex-prime-vertical-west-v1"
                 ]
               },
               "longitude_deg": {
@@ -150,7 +163,10 @@
                 ]
               },
               "point_origin": {
-                "const": "geocentric"
+                "enum": [
+                  "geocentric",
+                  "observer"
+                ]
               },
               "position_mode": {
                 "const": "definition"
