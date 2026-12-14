@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Product owner | Marek |
-| Last reviewed | 2026-11-30 |
+| Last reviewed | 2026-12-14 |
 | Baseline | `main` at [`0cbb394`](https://github.com/DioneGate/ariaephemeris/commit/0cbb394) (24 November 2026), package 0.1.0 |
 | Progress and evidence | [progress.md](progress.md) |
 | Implementation prompts (stories) | [Prompt register](prompts/README.md) |
@@ -98,13 +98,14 @@ where it matters without slowing every story down:
 ## Scope and boundaries
 
 **In scope for R1.0** (pending decision E01): the default and commonly used Aria
-Galaxy chart objects, Equal, Whole Sign and Placidus houses, the tropical zodiac,
+Galaxy chart objects, eight house systems (E21: Equal, Whole Sign, Placidus, Koch, Porphyry,
+Regiomontanus, Campanus, Alcabitius), the tropical zodiac,
 1900–2100 natal and transit charts, the range/activation series, a persistent
 private calculation service, and the application adapter and cutover.
 
 **Explicitly out of R1.0** (shown as *unavailable / coming soon*, never approximated):
 minor bodies other than Chiron, sidereal/Lahiri, the eclipse marker, dates
-before 1900, houses other than Equal/Whole Sign/Placidus, and browser/native runtimes.
+before 1900, house systems outside E21, and browser/native runtimes (E22).
 
 **Preserve:** the Python 3.12+ / NumPy / PyERFA / jplephem reference engine,
 existing public Python, CLI and JSON-schema contracts (extend with new versions;
@@ -126,9 +127,9 @@ planning only. They are not commitments or measured velocity.
 | Increment | Outcome | Depends on | Size | Status | Community dividend |
 | --- | --- | --- | --- | --- | --- |
 | RM-002-P1 | **Sprint 0 — decisions and green baseline** | — | S | In progress | Public decision log; reproducible CI qualification |
-| RM-002-P2 | **Chart points**: nodes, Lilith, angles with rates, Vertex, Fortune, sect | P1 decisions and baseline (done) | M | Planned | Reference-tested "how to add a point" pattern |
+| RM-002-P2 | **Chart points**: nodes, Lilith, angles with rates, Vertex, Fortune, sect | P1 decisions and baseline (done) | M | In progress | Reference-tested "how to add a point" pattern |
 | RM-002-P2b | **Chiron**: a type-21 SPK reader, pinned Horizons data, qualification | P1 decisions and baseline (done); can run alongside P2 | S–M | Planned | The pattern for every future asteroid and centaur |
-| RM-002-P3 | **Placidus** and a house-system contract | P1 | S | Planned | Pluggable house-system interface for contributors |
+| RM-002-P3 | **House systems**: registry plus Placidus, Koch, Porphyry, Regiomontanus, Campanus, Alcabitius (E21) | P1 | M | Planned | Pluggable registry; further systems become contributor starter issues |
 | RM-002-P4 | **Everyday time for real users**: pre-1972 births, future dates, data updates | P1 | M | Planned | Documented time policy and data-update runbook |
 | RM-002-P5 | **Batch performance**: a profiling spike, then optimisation | P1 (can run alongside P2–P4) | M | Planned | Public, reproducible benchmark |
 | RM-002-P6 | **Calculation service**: a persistent private worker with a capabilities endpoint | P2–P4 contracts stable | M | Planned | `ariaephemeris serve` usable by any app |
@@ -232,20 +233,27 @@ Acceptance:
 - [ ] Missing or mismatched data, or dates outside coverage, fail explicitly.
 - [ ] Adding a second small body needs only a manifest entry and its qualification, with no engine change.
 
-## RM-002-P3 — Placidus and the house-system contract
+## RM-002-P3 — House systems and the house-system contract
 
-**Goal:** Placidus is available, with explicit behaviour where it is undefined. Adding a further
-house system becomes a contributor-sized task.
+**Goal:** the eight R1.0 house systems (decision E21) are available, each with explicit behaviour
+where it is undefined. Adding a further system becomes a contributor-sized task.
 
-- A house-system registry (`equal`, `whole_sign`, `placidus`, each with an algorithm version),
-  so that adding Porphyry, Koch, Regiomontanus or Campanus later needs no API change.
-- Placidus by an iterative semi-arc solution with a documented convergence tolerance.
-- Above the polar circles, or wherever the solution does not exist, return an explicit
+- A house-system registry (`equal`, `whole_sign`, `placidus`, `koch`, `porphyry`,
+  `regiomontanus`, `campanus`, `alcabitius`), each with a definition and algorithm version, so
+  that adding a system needs no API change.
+- Placidus by an iterative semi-arc solution with a documented convergence tolerance. Koch by
+  its MC-based semi-arc construction. Porphyry by quadrant trisection. Regiomontanus, Campanus
+  and Alcabitius by their documented great-circle divisions. Each has a cited definition in
+  `docs/algorithms/`.
+- Above the polar circles, or wherever a solution does not exist, return an explicit
   `unavailable` with a reason (decision E08). Never substitute another system silently.
+- Deliver as several stories (registry plus Placidus first, then the others in small groups),
+  one PR each.
 
 Acceptance:
 
-- [ ] Placidus cusps agree with an independent implementation to within the E12 tolerance over a latitude/time grid.
+- [ ] Each system's cusps agree with an independent implementation of its published definition
+      to within the E12 tolerance over a latitude/time grid that includes high latitudes.
 - [ ] Polar and degenerate cases return the documented error or unavailable result.
 - [ ] House membership of planets is consistent at cusp boundaries.
 
@@ -306,6 +314,9 @@ Acceptance:
 - [ ] Contract tests cover every R1.0 operation: positions, chart, batch and bounded events.
 - [ ] Warm-chart latency meets E11 through the service, not only in-process.
 - [ ] Startup fails clearly on missing or mismatched data. Restarting a worker loses no correctness.
+- [ ] **No birth data is stored or logged** (decision E23). Logs and metrics carry only request
+      IDs, operation names, sizes, timings and error codes, never times, places or chart
+      contents. A test asserts that captured logs contain no request payload values.
 
 ## RM-002-P7 — Pilot (Aria Galaxy repository, separate authorisation)
 
@@ -400,6 +411,23 @@ Acceptance:
 Acceptance: a published package installs in a clean environment, `install-data` works from
 public JPL sources, and the documented examples run.
 
+### Competitive gap analysis (14 December 2026)
+
+A competing astrology product publicly states: its own engine on NASA JPL ephemerides;
+calculations in the browser for accounts and on a server for public calculators; planet positions
+accurate to 1 arcsecond; coverage from 3000 BC to AD 3000; 12+ house systems; and public-calculator
+birth data used only for the calculation and not stored. These are unverified marketing claims.
+Compared with Aria Ephemeris at `a46c3e2`:
+
+| Area | Aria today | Gap | Response |
+| --- | --- | --- | --- |
+| JPL-based own engine | DE442s, Aria-owned, Apache-2.0 | None | — |
+| Positional accuracy | Measured agreement far below 1″ for 1900–2100 (see validation records) | None in the qualified range | Present it as measured, reproducible evidence |
+| Date coverage | 1900–2100 qualified | Large | Backlog: research mode, then long range (E17) |
+| House systems | Equal, Whole Sign | About 10 systems | Eight in R1.0 (E21); the rest as starter issues |
+| Browser runtime | Python only | Architectural | Deferred with a revisit trigger (E22) |
+| Birth-data handling | Engine offline and stateless | Service policy not yet written | P6 acceptance criterion (E23) |
+
 ### Post-1.0 backlog (Icebox, product-driven)
 
 | Item | Notes |
@@ -407,6 +435,9 @@ public JPL sources, and the documented examples run.
 | Ceres, Pallas, Juno, Vesta, Hygiea, Eris | Same pattern as Chiron (P2b): a pinned Horizons type-21 SPK per body, plus a per-body qualification |
 | Sidereal (Lahiri, then others) | An explicit ayanamsa definition, not a subtracted offset |
 | Research mode, about 1550–2650 | Planets only, JPL DE440/DE442 full, labelled ΔT model, no houses by default (E17) |
+| Long range, to about 3000 BC – AD 3000 | JPL DE441. Planets are usable, but Earth-rotation (ΔT) uncertainty grows to hours in antiquity, so Ascendants and houses would carry stated uncertainty or be unavailable. Never claim house precision the time model cannot support (E17) |
+| Further house systems (target 12+) | Topocentric (Polich–Page), Morinus, Meridian (axial), Equal from MC, Vehlow, Krusinski, Horizontal and others, as contributor starter issues on the P3 registry (E21) |
+| Browser / in-app calculation runtime | Deferred by E22. Needs a compact data pack with a measured position, rate and event-timing error budget (RM-001-P8), plus a WebAssembly or JavaScript runtime qualified against the Python reference |
 | Historical natal charts before 1900 | Calendars (Julian/Gregorian), local mean time, ΔT uncertainty |
 | Deep cycles (DE441) | Outer-planet cycle research across millennia |
 | Eclipses, returns, rise/set, fixed stars | RM-001-P8 work packages |
@@ -449,6 +480,9 @@ recommended defaults for the shortest path. "Relates to" points to the
 | E17 | **Historical range (for example down to 1700)** | **Not in R1.0.** Post-1.0 "research mode" with JPL DE440/DE442 full (about 1550–2650): planets only and a labelled ΔT model. Pre-1900 natal charts and DE441 deep cycles come later. Keep the data registry able to swap kernels from R1.0 onwards. | D11 | P1 (confirm) | **Resolved 2026-11-30**: owner accepted the suggestion |
 | E18 | **Community model** | Apache-2.0 (already in place); Developer Certificate of Origin sign-off rather than a CLA; Contributor Covenant code of conduct; owner as initial maintainer, adding maintainers by documented nomination. | — | P10 | **Resolved 2026-11-30**: owner accepted the suggestion |
 | E19 | **Public release and visibility** | Make the repository and package public at milestone M5, after R1.0. Earlier visibility (for example, opening the repo in read-only form at M3) is optional and needs explicit owner authorisation. | — | P11 | **Resolved 2026-11-30**: owner accepted the suggestion |
+| E21 | **House systems in R1.0** | Eight systems: Equal, Whole Sign, Placidus, Koch, Porphyry, Regiomontanus, Campanus, Alcabitius. Further systems (target 12+) after 1.0 as contributor starter issues. | E01, D02 | P3 | **Resolved 2026-12-14**: owner approved widening P3 after the competitive gap analysis; the exact list may be adjusted before the first P3 story |
+| E22 | **Browser / in-app calculation runtime** | Not in R1.0. Revisit after R1.0 with measured server load and cost. Prerequisites: a compact data pack with a measured error budget, and a runtime qualified against the Python reference with one shared numerical definition. | RM-001-P8 | After P9 | **Deferred 2026-12-14**: revisit trigger is R1.0 production load data or an offline/privacy product requirement |
+| E23 | **Birth data in the calculation service** | The service never stores or logs request birth data; logs carry only IDs, sizes, timings and error codes. | — | P6 | **Resolved 2026-12-14**: owner approved |
 | E20 | **Working vocabulary** | Adopt the agile vocabulary and two evidence tiers above. Keep the mandated status values unchanged. Update the prompt template to the story format when authorised. | — | P1 | **Resolved 2026-11-30**: owner accepted the suggestion |
 
 ## Progress setup

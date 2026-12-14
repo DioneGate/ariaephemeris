@@ -62,6 +62,7 @@ RM-002-P1.
 | 2026-11-30 | RM-002 decisions; RM-002/001 | Owner accepted all remaining suggestions: E02, E04, E06–E08 and E11–E20 resolved. All 20 decisions are now resolved. Generated story [RM-002/001](prompts/001-reproducible-green-baseline.md) (Ready, not started). | Documentation only | None |
 | 2026-12-01 | RM-002/001 | Baseline replay delivered on `docs/rm-002-001-green-baseline` as [PR #21](https://github.com/DioneGate/ariaephemeris/pull/21); owner merged it into `main` at `efad436`. See the baseline section below. | Release-grade baseline passed: 237 tests (3 optional centre skips), seven qualification gates, opposition check, build and package smoke | None |
 | 2026-12-01 | RM-002/001 → Done; RM-002/002 | Recorded the verified merge (RM-002/001 **Done**). Generated story [RM-002/002 lunar nodes and mean Lilith](prompts/002-lunar-nodes-and-mean-lilith.md) (Ready, not started). RM-002-P1 stays In progress: the application call inventory and the workflow consolidation remain. | Documentation only | None |
+| 2026-12-14 | Backlog (competitive gap analysis) | Owner approved: P3 widened to eight house systems (E21), a browser runtime deferred with a revisit trigger (E22), and a no-birth-data-storage criterion added to P6 (E23). Long-range coverage and further house systems added to the post-1.0 backlog. | Documentation only | None |
 
 A roadmap-registration entry is planning administration, not increment delivery.
 
@@ -176,5 +177,18 @@ exact original (SHA-256 `9f01acb5a8b50465913ad423212d409f309e4a7b9401197a52fe258
 restored from the CI artefact `eop-original-v1` and installed with `--source`. That artefact has
 finite retention, so the original needs a durable archive.
 
-RM-002/002 is In review in [PR #23](https://github.com/DioneGate/ariaephemeris/pull/23). RM-002-P2 remains Planned;
+RM-002/002 is In review in [PR #23](https://github.com/DioneGate/ariaephemeris/pull/23).
+
+**CI note (5 December 2026):** the two automatic `eop012.yml` runs on PR #23 failed before any
+test ran. Both pinned-data caches had expired, the artefact-restore step runs only on manual
+dispatch, and `install-eop` correctly refused the changed live USNO file. A manual dispatch on
+the PR head `fb66082` with `source_artifact_run_id=44876605458` (run
+[47496229647](https://github.com/DioneGate/ariaephemeris/actions/runs/47496229647)) restored the
+exact pinned original and passed: 24 tests, and `qualify_eop.py` passed. The same run uploaded a
+fresh `eop-original-v1` artefact, which expires on 5 March 2027. All other PR #23 checks passed,
+including the real-kernel qualification.
+
+**Merge record (5 December 2026):** the owner merged PR #23 into `main` as `a46c3e2`.
+RM-002/002 is Done. RM-002-P2 remains In progress until RM-002/004 (angle rates, DSC/IC, Vertex,
+sect, Part of Fortune) is delivered. RM-002-P2 remains Planned;
 RM-002/003 (angles, Vertex, sect, Fortune) has not been generated.
