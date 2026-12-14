@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 DioneGate
-"""Angles, equal/whole-sign houses and explicitly defined longitude aspects."""
+"""Angles, Vertex, sect altitude, equal/whole-sign houses and longitude aspects."""
 
 import math
 from itertools import combinations
@@ -31,7 +31,8 @@ SIGNS = (
 DEFAULT_ASPECTS = tuple(AspectRule(a) for a in (0, 60, 90, 120, 180))
 
 
-def angles(observer: Observer, t: ResolvedTime) -> dict[str, float]:
+def _local(observer: Observer, t: ResolvedTime) -> tuple[float, float, float]:
+    """Local sidereal angle theta, true obliquity eps and geodetic latitude phi (radians)."""
     if t.quality.get("input_time_accuracy", "specified") != "specified":
         raise AriaError("TIME_DATA_UNAVAILABLE", "Chart angles require a specified time")
     if t.ut11 is None:
@@ -43,7 +44,11 @@ def angles(observer: Observer, t: ResolvedTime) -> dict[str, float]:
         raise AriaError("HOUSE_UNDEFINED", "Ascendant undefined at a geographic pole")
     theta = float(erfa.gst06a(t.ut11, t.ut12, t.tt1, t.tt2)) + math.radians(lon)
     eps = float(erfa.obl06(t.tt1, t.tt2) + erfa.nut06a(t.tt1, t.tt2)[1])
-    phi = math.radians(lat)
+    return theta, eps, math.radians(lat)
+
+
+def angles(observer: Observer, t: ResolvedTime) -> dict[str, float]:
+    theta, eps, phi = _local(observer, t)
     a = math.cos(phi) * math.cos(theta)
     b = math.cos(phi) * math.sin(theta) * math.cos(eps) + math.sin(phi) * math.sin(eps)
     if math.hypot(a, b) < 1e-8:
@@ -57,6 +62,42 @@ def angles(observer: Observer, t: ResolvedTime) -> dict[str, float]:
     mc = math.atan2(math.sin(theta), math.cos(theta) * math.cos(eps))
     aa, mm = math.degrees(asc) % 360, math.degrees(mc) % 360
     return {"ASC": aa, "DSC": (aa + 180) % 360, "MC": mm, "IC": (mm + 180) % 360}
+
+
+def vertex(observer: Observer, t: ResolvedTime) -> float:
+    """Western intersection of the prime vertical with the ecliptic (true of date), degrees.
+
+    True equatorial axes: north point n, east point e, ecliptic pole k; d = n x k,
+    negated when on the eastern side. Independent of angles(): verified against the
+    Ascendant formula at same-sign co-latitude and sidereal angle + 180 degrees.
+    """
+    theta, eps, phi = _local(observer, t)
+    n = np.array(
+        [-math.sin(phi) * math.cos(theta), -math.sin(phi) * math.sin(theta), math.cos(phi)]
+    )
+    k = np.array([0.0, -math.sin(eps), math.cos(eps)])
+    d = np.cross(n, k)
+    if np.linalg.norm(d) < 1e-8:
+        raise AriaError("HOUSE_UNDEFINED", "Prime vertical coincides with the ecliptic")
+    side = float(d @ np.array([-math.sin(theta), math.cos(theta), 0.0])) / float(np.linalg.norm(d))
+    if abs(side) < 1e-8:
+        raise AriaError("HOUSE_UNDEFINED", "Vertex side is undefined (ecliptic through zenith)")
+    if side > 0:
+        d = -d
+    lam = math.atan2(d[1] * math.cos(eps) + d[2] * math.sin(eps), d[0])
+    return math.degrees(lam) % 360
+
+
+def solar_altitude(observer: Observer, t: ResolvedTime, ra_deg: float, dec_deg: float) -> float:
+    """Altitude (degrees) of a true-of-date direction above the astronomical horizon.
+
+    No refraction, parallax or semidiameter: h = asin(sin phi sin dec + cos phi cos dec cos H).
+    """
+    theta, _, phi = _local(observer, t)
+    ha = theta - math.radians(ra_deg)
+    dec = math.radians(dec_deg)
+    s = math.sin(phi) * math.sin(dec) + math.cos(phi) * math.cos(dec) * math.cos(ha)
+    return math.degrees(math.asin(max(-1.0, min(1.0, s))))
 
 
 def cusps(asc: float, system: str) -> tuple[float, ...]:

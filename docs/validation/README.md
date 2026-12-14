@@ -85,3 +85,26 @@ Hermetic tests use unchanged original IERS excerpts with explicit source hashes;
 | True node versus Horizons osculating Ω (Horizons' J2000 ecliptic) | 0.00026″ | 1″ |
 
 Not gated: Meeus (a different lunar theory) differs by up to 0.13″ for the mean node and 0.36″ for the mean apogee. Engine `ecliptic_j2000` values differ from Horizons by up to 0.47″ unconverted, which is the IAU 2006 versus IAU76 ecliptic convention, not a numerical defect. Horizons uses DE441. These are sample comparisons, not a continuous error bound or absolute physical accuracy; release-grade qualification of the points belongs to RM-002-P9.
+
+## RM-002/004 — chart angles, Vertex, sect and Part of Fortune
+
+[Measured report](chart-points-004.json) from `tools/datasets/qualify_chart_points.py`: 540 charts
+(60 seeded TT epochs over 1900–2100 × 9 latitudes from −66° to +66°, with seeded longitudes and
+Skyfield's per-epoch delta-T supplied to the engine). All seven pilot-grade gates passed:
+
+| Check | Measured maximum | Gate |
+| --- | ---: | ---: |
+| ASC and MC versus textbook closed forms | 2.3e-13° | 1e-9° |
+| Vertex versus the co-latitude identity | 1.4e-13° | 1e-9° |
+| ASC, MC and Vertex rates versus an independent 0.0864 s central difference | 5.7e-5 °/day | 1e-3 °/day |
+| DSC, IC and Antivertex as exact antipodes (longitude and rate) | 5.7e-14° | 1e-12° |
+| Part of Fortune versus its formula from the chart's ASC, Sun and Moon | 1.1e-13° | 1e-12° |
+| Sun altitude versus Skyfield (airless, topocentric) | 0.0025° | 0.01° |
+| Sect disagreements outside ±0.01° | 0 | 0 |
+
+Both sides of the angle checks share ERFA GST06A, OBL06 and NUT06A. These are sample
+comparisons, not continuous bounds; chart-angle accuracy also depends on the supplied UT1/ΔT and
+on civil-time accuracy. The first run failed the rate gate at 0.0017 °/day near −66° latitude,
+where the Ascendant exceeded 12,500 °/day. The engine's angle step was refined from 0.001 to
+0.00001 day; the gate was not relaxed.
+

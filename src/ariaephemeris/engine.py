@@ -28,7 +28,13 @@ from .models import (
     PositionsResult,
     TimeInput,
 )
-from .points import ECLIPTIC_FRAMES, POINT_DEFINITIONS, point_coordinates
+from .points import (
+    CHART_POINT_DEFINITIONS,
+    ECLIPTIC_FRAMES,
+    POINT_DEFINITIONS,
+    SECT_DEFINITION,
+    point_coordinates,
+)
 from .positions import coordinates
 from .sources import Kernel
 from .sources.centres import PhysicalCentreKernel
@@ -209,6 +215,8 @@ class Ephemeris:
         if len(set(r.points)) != len(r.points):
             raise AriaError("INVALID_REQUEST", "Points must be unique")
         for point in r.points:
+            if point in CHART_POINT_DEFINITIONS:
+                raise AriaError("INVALID_REQUEST", f"Point {point} requires chart()")
             if point not in POINT_DEFINITIONS:
                 raise AriaError("INVALID_REQUEST", f"Unknown point: {point}")
         if r.points and r.origin == "heliocentric":
@@ -501,6 +509,14 @@ class Ephemeris:
         aspect_rules: tuple[AspectRule, ...] = astrology.DEFAULT_ASPECTS,
     ) -> ChartResult:
         r = PositionRequest.parse(request)
+        chart_points = tuple(p for p in r.points if p in CHART_POINT_DEFINITIONS)
+        if len(set(chart_points)) != len(chart_points):
+            raise AriaError("INVALID_REQUEST", "Points must be unique")
+        if chart_points and r.frame != "true_ecliptic_of_date":
+            raise AriaError(
+                "UNSUPPORTED_FRAME", "Chart points are defined in the true ecliptic of date"
+            )
+        r = replace(r, points=tuple(p for p in r.points if p not in CHART_POINT_DEFINITIONS))
         t = self._resolve_time(r.time, r.strict, True, observer, r.origin == "topocentric")
         if r.origin not in ("geocentric", "topocentric"):
             raise AriaError("INVALID_REQUEST", "A natal chart requires a terrestrial observer")
@@ -509,6 +525,23 @@ class Ephemeris:
         ps = self._positions(r, [t])[0]
         aa = astrology.angles(observer, t)
         cc = astrology.cusps(aa["ASC"], house_system)
+        metadata: dict[str, Any] = {
+            "angle_algorithm": "horizon-ecliptic-intersection-v1",
+            "house_algorithm": house_system + "-v1",
+            "boundaries": "start-inclusive-end-exclusive",
+            "observer": asdict(observer),
+            "time": t.metadata(),
+        }
+        if chart_points:
+            extra, sect = self._chart_points(r, ps, observer, t, chart_points)
+            ps = replace(ps, points=ps.points + extra)
+            metadata["sect"] = sect
+            metadata["chart_point_definitions"] = {
+                p: CHART_POINT_DEFINITIONS[p] for p in chart_points
+            }
+            metadata["chart_point_rate_method"] = (
+                "five-point-0.864s-with-UT1; Fortune = linear combination of ASC, Sun, Moon rates"
+            )
         return ChartResult(
             ps,
             aa,
@@ -523,14 +556,87 @@ class Ephemeris:
                 **{p.point: astrology.sign(p.longitude_deg) for p in ps.points},
             },
             self.aspects(ps, aspect_rules),
-            {
-                "angle_algorithm": "horizon-ecliptic-intersection-v1",
-                "house_algorithm": house_system + "-v1",
-                "boundaries": "start-inclusive-end-exclusive",
-                "observer": asdict(observer),
-                "time": t.metadata(),
-            },
+            metadata,
         )
+
+    def _chart_points(
+        self,
+        r: PositionRequest,
+        ps: PositionsResult,
+        observer: Observer,
+        t: ResolvedTime,
+        wanted: tuple[str, ...],
+    ) -> tuple[tuple[PointPosition, ...], dict[str, Any]]:
+        """Observer-dependent points (RM-002/004) for one chart instant."""
+
+        def local(tt: ResolvedTime) -> dict[str, float]:
+            a = astrology.angles(observer, tt)
+            v = astrology.vertex(observer, tt)
+            return {
+                "asc": a["ASC"],
+                "mc": a["MC"],
+                "dsc": a["DSC"],
+                "ic": a["IC"],
+                "vertex": v,
+                "antivertex": (v + 180.0) % 360.0,
+            }
+
+        centre = local(t)
+        # Angles move about 1,000 times faster than planets, and near the polar circles the
+        # Ascendant can exceed 10,000 degrees/day, so they use a finer five-point step than
+        # the body pipeline: 0.864 s (truncation ~1e-7 deg/day there; rounding ~1e-8).
+        h = 0.00001
+        shifted = [local(t.shift(s, earth_rotation=True)) for s in (-2 * h, -h, h, 2 * h)]
+        rates = {}
+        for key in ("asc", "mc", "vertex"):
+            d = [((x[key] - centre[key] + 180.0) % 360.0) - 180.0 for x in shifted]
+            rates[key] = (d[0] - 8 * d[1] + 8 * d[2] - d[3]) / (12 * h)
+        # Exact antipodes share the rate of their primary angle (no separate rounding noise).
+        rates.update(dsc=rates["asc"], ic=rates["mc"], antivertex=rates["vertex"])
+        by_body = {b.body: b for b in ps.bodies}
+        if not {"sun", "moon"} <= set(by_body):
+            luminaries = self._positions(replace(r, bodies=("sun", "moon"), points=()), [t])[0]
+            by_body.update({b.body: b for b in luminaries.bodies})
+        sun, moon = by_body["sun"], by_body["moon"]
+        altitude = astrology.solar_altitude(
+            observer, t, sun.right_ascension_deg, sun.declination_deg
+        )
+        day = altitude > 0
+        asc, asc_rate = centre["asc"], rates["asc"]
+        day_lon = (asc + moon.longitude_deg - sun.longitude_deg) % 360.0
+        day_rate = asc_rate + moon.longitude_rate_deg_day - sun.longitude_rate_deg_day
+        night_lon = (asc + sun.longitude_deg - moon.longitude_deg) % 360.0
+        night_rate = asc_rate + sun.longitude_rate_deg_day - moon.longitude_rate_deg_day
+        centre["part_of_fortune"] = day_lon if day else night_lon
+        rates["part_of_fortune"] = day_rate if day else night_rate
+        centre["part_of_fortune_day"] = day_lon
+        rates["part_of_fortune_day"] = day_rate
+        out = []
+        for p in wanted:
+            rr = float(rates[p])
+            out.append(
+                PointPosition(
+                    p,
+                    CHART_POINT_DEFINITIONS[p],
+                    float(centre[p]),
+                    0.0,
+                    rr,
+                    "stationary"
+                    if abs(rr) <= r.stationary_band_deg_day
+                    else ("retrograde" if rr < 0 else "direct"),
+                    "true_ecliptic_of_date",
+                    "observer",
+                    "definition",
+                )
+            )
+        sect = {
+            "sect": "day" if day else "night",
+            "sun_altitude_deg": altitude,
+            "definition": SECT_DEFINITION,
+            "sun_position_mode": r.position_mode,
+            "note": "Fortune jumps at sect changes; its rate is not defined there",
+        }
+        return tuple(out), sect
 
     def find_events(
         self, request: EventRequest, cancelled: Callable[[], bool] | None = None

@@ -48,6 +48,10 @@ request = PositionRequest(
 )
 ```
 
+## Chart points: angles, Vertex, sect and Part of Fortune
+
+Add `asc`, `mc`, `dsc`, `ic`, `vertex`, `antivertex`, `part_of_fortune` or `part_of_fortune_day` to a **chart** request's `points` to receive them with signed rates and versioned definitions. Fortune follows the chart's sect (day if the Sun's geometric altitude is above 0°), or always uses the day formula with `part_of_fortune_day`. Chart points are defined only in the true ecliptic of date and require a specified birth time. See the [chart-point algorithms](docs/algorithms/README.md#chart-points-rm-002004).
+
 ## Birth-time uncertainty
 
 `engine.birth_time_analysis(request, samples=9)` and CLI `birth-time-analysis`

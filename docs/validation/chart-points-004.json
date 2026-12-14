@@ -1,0 +1,84 @@
+{
+  "cases": 540,
+  "definitions": {
+    "antivertex": "antivertex-v1",
+    "asc": "angle-horizon-ecliptic-v1",
+    "dsc": "angle-horizon-ecliptic-v1",
+    "ic": "angle-horizon-ecliptic-v1",
+    "mc": "angle-horizon-ecliptic-v1",
+    "part_of_fortune": "fortune-sect-v1",
+    "part_of_fortune_day": "fortune-day-formula-v1",
+    "vertex": "vertex-prime-vertical-west-v1"
+  },
+  "epoch_policy": {
+    "delta_t": "Skyfield timescale delta-T per epoch, supplied to the engine",
+    "interval_tt_jd": [
+      2415021.0,
+      2488433.0
+    ],
+    "latitudes_deg": [
+      -66.0,
+      -50.0,
+      -30.0,
+      -10.0,
+      0.0,
+      10.0,
+      30.0,
+      50.0,
+      66.0
+    ],
+    "longitudes": "seeded uniform -180..180, one per time",
+    "seed": 20261214,
+    "times": 60
+  },
+  "gates": {
+    "angle_rates_vs_central_difference_deg_day": {
+      "limit": 0.001,
+      "measured_max": 5.741492896049749e-05,
+      "passed": true
+    },
+    "antipodes_deg": {
+      "limit": 1e-12,
+      "measured_max": 5.684341886080802e-14,
+      "passed": true
+    },
+    "asc_mc_vs_textbook_deg": {
+      "limit": 1e-09,
+      "measured_max": 2.2737367544323206e-13,
+      "passed": true
+    },
+    "fortune_identity_deg": {
+      "limit": 1e-12,
+      "measured_max": 1.1368683772161603e-13,
+      "passed": true
+    },
+    "sect_altitude_vs_skyfield_deg": {
+      "limit": 0.01,
+      "measured_max": 0.0024834483531126494,
+      "passed": true
+    },
+    "sect_mismatches_outside_band": {
+      "limit": 0,
+      "measured_max": 0.0,
+      "passed": true
+    },
+    "vertex_vs_colatitude_identity_deg": {
+      "limit": 1e-09,
+      "measured_max": 1.4210854715202004e-13,
+      "passed": true
+    }
+  },
+  "kernel_sha256": "54d97562a5b094d298b1b8eafa5a2e17e3e010ce85e1a366d07f003ad159323c",
+  "report": "rm-002-004-chart-points-qualification-v1",
+  "scope": "Measured sample comparisons only; not continuous bounds or absolute accuracy.",
+  "sect_ambiguity_band_cases": 0,
+  "shared_dependencies": "ERFA GST06A/OBL06/NUT06A on both sides of the angle checks",
+  "status": "passed",
+  "versions": {
+    "ariaephemeris": "0.1.0",
+    "numpy": "2.5.3",
+    "pyerfa": "2.0.1.5",
+    "python": "3.12.3",
+    "skyfield": "1.55"
+  }
+}
