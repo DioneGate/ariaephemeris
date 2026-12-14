@@ -240,4 +240,4 @@ Chart-point gates (measured maximum against limit):
   latitude, where the Ascendant exceeded 12,500 °/day. The step was refined to 0.00001 day;
   the gate was not relaxed.
 
-RM-002/004 is In progress until its PR is opened.
+RM-002/004 is In review in [PR #26](https://github.com/DioneGate/ariaephemeris/pull/26).
